@@ -307,12 +307,16 @@ definition.Animations = new Dictionary<string, string>
 | `attack_FuTou_FS`、`attack_GaoZi_FS` | 斧头开垦和镐子开垦。 |
 | `attack_WQ2_FS`、`attack_WQ2_BS` | 建造和协助采集会用到，部分武器攻击也会走这些动作。若为武器提供专用映射，要同时检查工作表现和攻击时机。 |
 | `sleep`、`die` | 入睡与倒地。睡眠动作结尾要保留可见的卧姿，读档恢复睡眠时会直接用结束姿势。 |
-| `attack` | 通用攻击。也可提供 `attack_WQ0_FS`、`attack_WQ0_BS` 作为两朝向的后备，并给具体的 `attack_WQ数字_FS`、`attack_WQ数字_BS` 映射专用动作。 |
+| `attack`、`attack_FS`、`attack_BS` | 全武器可共用一个 `attack`。若绘制了正面和背面两种攻击，分别映射 `attack_FS` 和 `attack_BS`。单种武器可用 `attack_WQ数字_FS`、`attack_WQ数字_BS` 覆盖。旧包的 `attack_WQ0_FS`、`attack_WQ0_BS` 继续可用。 |
 | `hurt`、`hold_WQ数字_FS`、`hold_WQ数字_BS` | 可选的受击与持武器姿态。 |
 
 动作名区分大小写，尤其是 `Watering`。骨架已有游戏原名的动作时，那一项可省略映射。如果素材没有受击动作，可省略 `hurt`。只做头像或立绘时，可保留原版地图外观，仅填写 `Avatar`、`Portrait` 并声明对应 PNG。
 
 ### 调整比例、透明边缘和武器
+
+想亲手试一次衣服怎么画，可以从森林向导的蓝灰色衬衣开始。示例已经带好两位角色的美术。若要改图，在 `examples/forest-guide` 打开终端，安装 Python 的 Pillow 后，运行 `python courier_art.py --output my-art`。新目录里会生成骨架、图集和肖像，编辑原工程前可以先留一份作对照。[森林向导美术生成源码](examples/forest-guide/courier_art.py)
+
+例如，把源码中 `gear-coat` 肩部的蓝灰色改成紫色，再生成一次。将 `my-art` 中与清单 `files` 同名的文件复制到 `forest-guide` 素材目录，按第 4 节重新构建、安装并重启。穿上「粗布衬衣」应看到新的肩色，换上「探索者皮甲」应看到另一件皮甲。沿用示例图集时可直接编译。
 
 - **先定身高，再看脚底。** 做普通身形的原创随从，可以从 `RawSpine.StandingHeight = 3.0f` 开始。游戏在注册时测量正面待机动作第一帧的可见附件，然后等比缩放骨长、皮肤附件和动作位移。把两脚落点画在骨架原点的 Y = 0 附近，第一帧只展示正常站姿，让特效、过头的武器在后面的动作中出现。小个子或巨人可填写自己的身高。沿用游戏骨架换贴图时，直接保留模板的比例。
 - **进游戏对照。** 把新村民与原版村民放在同一块平地、同一镜头下，看头顶和脚底。然后在角色页点跟随，换武器走几步并攻击。身高应和领地里一致，握点应随手骨运动。曾经按每像素大小制作的旧包可以继续用 `Scale`（默认 `0.01f`）。`StandingHeight` 和新增的角色档案字段需要游戏自带的 SDK 提供对应属性，给旧客户端制作时使用对应版本支持的字段。
@@ -325,8 +329,20 @@ definition.Animations = new Dictionary<string, string>
   {"name":"WuQi","bone":"grip","attachment":"WuQi"}
   ```
 
-- **衣服、手套和鞋。** 想复用游戏装备，分别给衣服留 `YiFu`（正面附件 `YiFu_F`、背面 `YiFu_B`），给手套留 `F_HandL` / `F_HandR`（`Shou_L1` / `Shou_R1`），给鞋留 `LegL` / `LegR`（`Tui_F` / `Tui_B`）。把槽挂到对应身体骨，正背面附件由自己的动画切换。裙摆可使用 `QunKu_R` 槽及 `QunKu_F`、`QunKu_B` 附件。要保留装备原来的多骨蒙皮，对应的绑定骨也需同名且坐标轴相符。单骨挂点会按原装备的绑定姿势显示，并随该挂点运动。
-- **自己画装备。** 可以为一把指定武器单独画皮肤，例如 `EquipmentSkins["Weapon/WQ2_PingDiGuo"] = "my-pan"`。游戏优先使用你指定的皮肤，其次查找骨架中的同名装备皮肤。两者都没有时，按前面的插槽取原版装备。测试时先穿上，再卸下，确认回到角色原来的外观；随从卸下手持武器时按游戏规则切回默认武器。
+- **让衣服合身。** 对着自己的角色绘制穿衣后的身体、戴手套的手和穿鞋的脚。在 Spine 中把这些部件放入三套皮肤，使用角色原有的槽、附件名和骨骼。举例说，斗篷的正面附件叫 `coat`，背面叫 `coat-back`，新皮肤就在这两个位置各放一张合身的图。让手脚分别跟随对应的手骨和脚骨。未制作某部位的适配皮肤时，玩家仍可装备它并获得属性，外观保留作者画的身体。
+- **给一类装备共用外观，也给喜欢的单件画专属款。** 以下设置使一般衣服穿上短外套，装备探索者皮甲时显示专属皮衣。手套和鞋各有一套通用款式。游戏会先找单件的精确映射，再找角色骨架内与该装备同名的皮肤，最后查找对应的通用款式。脱下装备会恢复原造型。
+
+  ```csharp
+  definition.EquipmentSkins = new Dictionary<string, string>
+  {
+      ["Clothes/*"] = "gear/clothes",
+      ["Hand/*"] = "gear/gloves",
+      ["Leg/*"] = "gear/boots",
+      ["Clothes/Cloth_TanSuoZhePiJia"] = "gear/workcoat"
+  };
+  ```
+
+- **验证换装。** 先记下空装备时的模样，依次穿粗布衬衣、换探索者皮甲，再脱下。转身、走几步、挥一次武器，检查衣领一直跟肩、鞋跟脚、手套跟手。要给平底锅画专属款可再加 `definition.EquipmentSkins["Weapon/WQ2_PingDiGuo"] = "my-pan"`；其他武器会继续使用手骨上的游戏武器。卸下手持武器后，随从按游戏规则切回默认武器。
 - **远程与命中。** `ProjectileBone` 可填枪口或持弓发射点的骨骼名。攻击动画可以加一个 `pre_attack_split` 事件，让游戏按这一帧安排命中或发射。省略此事件时沿用现有的零前摇处理。先试常规攻击，再试你准备支持的远程武器。
 
 完成修改后，重新编译 DLL，复制整份模组目录，重启并沿用第 5 节的测试流程。已有匹配游戏版本的 Windows AssetBundle 时，仍可用 `Bundle` 和 `SkeletonData` 加载。选用这一方式时，`Avatar`、`Portrait` 填包内资源路径，清单声明 `.bundle`。同一角色地图外观从 `RawSpine`、`SkeletonData` 或 `AtlasTextures` 中选一种，`AtlasTextures` 用于沿用原版骨架并替换原版图集页。
@@ -407,5 +423,6 @@ definition.Translations = new Dictionary<string, ModVillagerTranslation>
 | 报 `missing action` 或武器动作异常 | 看提示里的动作名，再核对 `Animations` 的左右两侧。检查朝向、大小写，以及 `pre_attack_split` 是否放在实际出手帧。 |
 | 角色轮廓发黑、发白或有光边 | 核对贴图的预乘 Alpha 导出设置、atlas 的 `pma` 标记和 `PremultipliedAlpha`。 |
 | 装了武器却看不到 | 先在随从状态确认手持武器，再查导出的骨架是否有 `WuQi` 插槽、设置姿势附件 `WuQi`，以及挥击动作是否移动该手骨。使用自绘皮肤时，核对 `EquipmentSkins` 映射和槽的附件名。 |
+| 穿上衣服没有变样，或者转身时衣服消失 | 原创骨架需提供对应部位的皮肤。查 `EquipmentSkins` 的单件名或 `Clothes/*`，以及皮肤中正、背面附件名与动画切换的名称。只换原版骨架贴图的村民沿用游戏的装备外观。 |
 
 报告问题时附上游戏版本、MOD 版本、清单、出现问题的动作名，以及从启动游戏到出现问题的操作步骤。先用第 3 节的原版模板版测试，如果模板版可雇佣，再逐一接回头像、骨架和动作，比较哪一步首次出错。

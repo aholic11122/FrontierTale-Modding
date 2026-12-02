@@ -1,18 +1,54 @@
 courier.png
-size: 256, 128
+size: 256, 256
 filter: Nearest, Nearest
 pma: false
 far-boot
 bounds: 2, 2, 16, 20
+far-boot-back
+bounds: 20, 2, 12, 20
+gear-far-boot
+bounds: 34, 2, 14, 20
+gear-far-boot-back
+bounds: 50, 2, 12, 20
 near-boot
-bounds: 20, 2, 16, 20
+bounds: 64, 2, 16, 20
+near-boot-back
+bounds: 82, 2, 12, 20
+gear-near-boot
+bounds: 96, 2, 14, 20
+gear-near-boot-back
+bounds: 112, 2, 12, 20
 coat
-bounds: 38, 2, 41, 33
+bounds: 126, 2, 41, 33
 coat-back
-bounds: 81, 2, 41, 33
+bounds: 169, 2, 41, 33
+gear-coat
+bounds: 212, 2, 35, 29
+gear-workcoat
+bounds: 2, 37, 35, 30
+gear-coat-back
+bounds: 39, 37, 35, 29
+gear-workcoat-back
+bounds: 76, 37, 35, 30
 hood
-bounds: 124, 2, 50, 44
+bounds: 113, 37, 50, 44
 hood-back
-bounds: 176, 2, 50, 44
+bounds: 165, 37, 50, 44
 lamp
-bounds: 228, 2, 19, 23
+bounds: 217, 37, 19, 23
+hand-grip
+bounds: 238, 37, 7, 7
+gear-hand-grip
+bounds: 247, 37, 7, 7
+hand-grip-back
+bounds: 2, 83, 7, 7
+gear-hand-grip-back
+bounds: 11, 83, 7, 7
+hand-lamp
+bounds: 20, 83, 7, 7
+gear-hand-lamp
+bounds: 29, 83, 7, 7
+hand-lamp-back
+bounds: 38, 83, 7, 7
+gear-hand-lamp-back
+bounds: 47, 83, 7, 7

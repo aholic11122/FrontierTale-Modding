@@ -51,6 +51,12 @@ namespace ForestGuide
                 };
                 // 远程武器从持握骨的位置发射，和手里的武器同步移动。
                 definition.ProjectileBone = "grip";
+                // 用向导自己的身体、手和脚画衣物；探索者皮甲另用一套专属衣装。
+                definition.EquipmentSkins = new Dictionary<string, string>
+                {
+                    ["Clothes/*"] = "gear/clothes", ["Hand/*"] = "gear/gloves", ["Leg/*"] = "gear/boots",
+                    ["Clothes/Cloth_TanSuoZhePiJia"] = "gear/workcoat"
+                };
                 definition.Avatar = recolored ? "smith-avatar.png" : "courier-avatar.png";
                 definition.Portrait = recolored ? "smith-portrait.png" : "courier-portrait.png";
                 definition.Animations = new Dictionary<string, string>
@@ -59,7 +65,8 @@ namespace ForestGuide
                     ["run_FS"] = "move", ["run_BS"] = "move-back",
                     ["gather"] = "work", ["gather2"] = "work", ["Watering"] = "work",
                     ["attack_FuTou_FS"] = "work", ["attack_GaoZi_FS"] = "work",
-                    ["attack_WQ2_FS"] = "attack", ["attack_WQ2_BS"] = "attack"
+                    ["attack_FuTou_BS"] = "work-back", ["attack_GaoZi_BS"] = "work-back",
+                    ["attack_FS"] = "attack", ["attack_BS"] = "attack-back"
                 };
             }
             villagerId = context.RegisterVillager(definition);
