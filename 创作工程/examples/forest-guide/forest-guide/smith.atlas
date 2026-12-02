@@ -1,54 +1,578 @@
 smith.png
-size: 256, 256
+size: 512, 512
 filter: Nearest, Nearest
 pma: false
-far-boot
-bounds: 2, 2, 16, 20
-far-boot-back
-bounds: 20, 2, 12, 20
-gear-far-boot
-bounds: 34, 2, 14, 20
-gear-far-boot-back
-bounds: 50, 2, 12, 20
-near-boot
-bounds: 64, 2, 16, 20
-near-boot-back
-bounds: 82, 2, 12, 20
-gear-near-boot
-bounds: 96, 2, 14, 20
-gear-near-boot-back
-bounds: 112, 2, 12, 20
-coat
-bounds: 126, 2, 41, 33
-coat-back
-bounds: 169, 2, 41, 33
-gear-coat
-bounds: 212, 2, 35, 29
-gear-workcoat
-bounds: 2, 37, 35, 30
-gear-coat-back
-bounds: 39, 37, 35, 29
-gear-workcoat-back
-bounds: 76, 37, 35, 30
 hood
-bounds: 113, 37, 50, 44
+bounds: 2, 2, 50, 44
 hood-back
-bounds: 165, 37, 50, 44
+bounds: 54, 2, 50, 44
+coat
+bounds: 106, 2, 41, 33
+coat-back
+bounds: 149, 2, 41, 33
+gear-berserker-coat
+bounds: 192, 2, 41, 33
+gear-berserker-coat-back
+bounds: 235, 2, 41, 33
+gear-clothes-10010420-coat
+bounds: 278, 2, 35, 31
+gear-clothes-10010420-coat-back
+bounds: 315, 2, 35, 31
+gear-clothes-10010440-coat
+bounds: 352, 2, 35, 31
+gear-clothes-10010440-coat-back
+bounds: 389, 2, 35, 31
+gear-clothes-10010470-coat
+bounds: 426, 2, 35, 31
+gear-clothes-10010470-coat-back
+bounds: 463, 2, 35, 31
+gear-clothes-10010520-coat
+bounds: 2, 48, 35, 31
+gear-clothes-10010520-coat-back
+bounds: 39, 48, 35, 31
+gear-clothes-10010550-coat
+bounds: 76, 48, 35, 31
+gear-clothes-10010550-coat-back
+bounds: 113, 48, 35, 31
+gear-clothes-10010560-coat
+bounds: 150, 48, 35, 31
+gear-clothes-10010560-coat-back
+bounds: 187, 48, 35, 31
+gear-clothes-10010620-coat
+bounds: 224, 48, 35, 31
+gear-clothes-10010620-coat-back
+bounds: 261, 48, 35, 31
+gear-clothes-10010640-coat
+bounds: 298, 48, 35, 31
+gear-clothes-10010640-coat-back
+bounds: 335, 48, 35, 31
+gear-headwear-10010790-headwear
+bounds: 372, 48, 47, 31
+gear-headwear-10010790-headwear-back
+bounds: 421, 48, 47, 31
+gear-workcoat
+bounds: 470, 48, 35, 30
+gear-workcoat-back
+bounds: 2, 81, 35, 30
+gear-clothes-10000053-coat
+bounds: 39, 81, 35, 30
+gear-clothes-10000053-coat-back
+bounds: 76, 81, 35, 30
+gear-clothes-10000115-coat
+bounds: 113, 81, 35, 30
+gear-clothes-10000115-coat-back
+bounds: 150, 81, 35, 30
+gear-clothes-10010421-coat
+bounds: 187, 81, 37, 30
+gear-clothes-10010421-coat-back
+bounds: 226, 81, 37, 30
+gear-clothes-10010422-coat
+bounds: 265, 81, 37, 30
+gear-clothes-10010422-coat-back
+bounds: 304, 81, 37, 30
+gear-clothes-10010423-coat
+bounds: 343, 81, 37, 30
+gear-clothes-10010423-coat-back
+bounds: 382, 81, 37, 30
+gear-clothes-10010424-coat
+bounds: 421, 81, 35, 30
+gear-clothes-10010424-coat-back
+bounds: 458, 81, 35, 30
+gear-clothes-10010425-coat
+bounds: 2, 113, 35, 30
+gear-clothes-10010425-coat-back
+bounds: 39, 113, 35, 30
+gear-clothes-10010430-coat
+bounds: 76, 113, 35, 30
+gear-clothes-10010430-coat-back
+bounds: 113, 113, 35, 30
+gear-clothes-10010450-coat
+bounds: 150, 113, 37, 30
+gear-clothes-10010450-coat-back
+bounds: 189, 113, 37, 30
+gear-clothes-10010460-coat
+bounds: 228, 113, 35, 30
+gear-clothes-10010460-coat-back
+bounds: 265, 113, 35, 30
+gear-clothes-10010480-coat
+bounds: 302, 113, 37, 30
+gear-clothes-10010480-coat-back
+bounds: 341, 113, 37, 30
+gear-clothes-10010490-coat
+bounds: 380, 113, 35, 30
+gear-clothes-10010490-coat-back
+bounds: 417, 113, 35, 30
+gear-clothes-10010500-coat
+bounds: 454, 113, 37, 30
+gear-clothes-10010500-coat-back
+bounds: 2, 145, 37, 30
+gear-clothes-10010510-coat
+bounds: 41, 145, 35, 30
+gear-clothes-10010510-coat-back
+bounds: 78, 145, 35, 30
+gear-clothes-10010540-coat
+bounds: 115, 145, 37, 30
+gear-clothes-10010540-coat-back
+bounds: 154, 145, 37, 30
+gear-clothes-10010570-coat
+bounds: 193, 145, 35, 30
+gear-clothes-10010570-coat-back
+bounds: 230, 145, 35, 30
+gear-clothes-10010580-coat
+bounds: 267, 145, 37, 30
+gear-clothes-10010580-coat-back
+bounds: 306, 145, 37, 30
+gear-clothes-10010590-coat
+bounds: 345, 145, 37, 30
+gear-clothes-10010590-coat-back
+bounds: 384, 145, 37, 30
+gear-clothes-10010600-coat
+bounds: 423, 145, 37, 30
+gear-clothes-10010600-coat-back
+bounds: 462, 145, 37, 30
+gear-clothes-10010610-coat
+bounds: 2, 177, 35, 30
+gear-clothes-10010610-coat-back
+bounds: 39, 177, 35, 30
+gear-clothes-10010630-coat
+bounds: 76, 177, 37, 30
+gear-clothes-10010630-coat-back
+bounds: 115, 177, 37, 30
+gear-headwear-10010820-headwear
+bounds: 154, 177, 47, 30
+gear-headwear-10010820-headwear-back
+bounds: 203, 177, 47, 30
+gear-clothes-10010957-coat
+bounds: 252, 177, 35, 30
+gear-clothes-10010957-coat-back
+bounds: 289, 177, 35, 30
+gear-clothes-10010958-coat
+bounds: 326, 177, 37, 30
+gear-clothes-10010958-coat-back
+bounds: 365, 177, 37, 30
+gear-clothes-10010969-coat
+bounds: 404, 177, 37, 30
+gear-clothes-10010969-coat-back
+bounds: 443, 177, 37, 30
+gear-clothes-10010983-coat
+bounds: 2, 209, 35, 30
+gear-clothes-10010983-coat-back
+bounds: 39, 209, 35, 30
+gear-clothes-10010986-coat
+bounds: 76, 209, 37, 30
+gear-clothes-10010986-coat-back
+bounds: 115, 209, 37, 30
+gear-clothes-10011022-coat
+bounds: 154, 209, 37, 30
+gear-clothes-10011022-coat-back
+bounds: 193, 209, 37, 30
+gear-clothes-10011032-coat
+bounds: 232, 209, 35, 30
+gear-clothes-10011032-coat-back
+bounds: 269, 209, 35, 30
+gear-coat
+bounds: 306, 209, 35, 29
+gear-coat-back
+bounds: 343, 209, 35, 29
+gear-headwear-10010810-headwear
+bounds: 380, 209, 47, 26
+gear-headwear-10010810-headwear-back
+bounds: 429, 209, 47, 26
+gear-headwear-10011014-headwear
+bounds: 2, 241, 47, 26
+gear-headwear-10011014-headwear-back
+bounds: 51, 241, 47, 26
+gear-headwear-10010760-headwear
+bounds: 100, 241, 49, 25
+gear-headwear-10010760-headwear-back
+bounds: 151, 241, 49, 25
 lamp
-bounds: 217, 37, 19, 23
+bounds: 202, 241, 19, 23
+gear-headwear-10010966-headwear
+bounds: 223, 241, 47, 21
+gear-headwear-10010966-headwear-back
+bounds: 272, 241, 47, 21
+far-boot
+bounds: 321, 241, 16, 20
+far-boot-back
+bounds: 339, 241, 12, 20
+gear-far-boot
+bounds: 353, 241, 14, 20
+gear-far-boot-back
+bounds: 369, 241, 12, 20
+near-boot
+bounds: 383, 241, 16, 20
+near-boot-back
+bounds: 401, 241, 12, 20
+gear-near-boot
+bounds: 415, 241, 14, 20
+gear-near-boot-back
+bounds: 431, 241, 12, 20
+gear-boots-10000066-far-boot
+bounds: 445, 241, 15, 20
+gear-boots-10000066-far-boot-back
+bounds: 462, 241, 12, 20
+gear-boots-10000066-near-boot
+bounds: 476, 241, 15, 20
+gear-boots-10000066-near-boot-back
+bounds: 493, 241, 12, 20
+gear-boots-10000067-far-boot
+bounds: 2, 269, 15, 20
+gear-boots-10000067-far-boot-back
+bounds: 19, 269, 12, 20
+gear-boots-10000067-near-boot
+bounds: 33, 269, 15, 20
+gear-boots-10000067-near-boot-back
+bounds: 50, 269, 12, 20
+gear-accessory-10000120-charm
+bounds: 64, 269, 25, 20
+gear-accessory-10000121-charm
+bounds: 91, 269, 25, 20
+gear-boots-10010710-far-boot
+bounds: 118, 269, 15, 20
+gear-boots-10010710-far-boot-back
+bounds: 135, 269, 12, 20
+gear-boots-10010710-near-boot
+bounds: 149, 269, 15, 20
+gear-boots-10010710-near-boot-back
+bounds: 166, 269, 12, 20
+gear-boots-10010730-far-boot
+bounds: 180, 269, 15, 20
+gear-boots-10010730-far-boot-back
+bounds: 197, 269, 12, 20
+gear-boots-10010730-near-boot
+bounds: 211, 269, 15, 20
+gear-boots-10010730-near-boot-back
+bounds: 228, 269, 12, 20
+gear-boots-10010740-far-boot
+bounds: 242, 269, 15, 20
+gear-boots-10010740-far-boot-back
+bounds: 259, 269, 12, 20
+gear-boots-10010740-near-boot
+bounds: 273, 269, 15, 20
+gear-boots-10010740-near-boot-back
+bounds: 290, 269, 12, 20
+gear-iron-boots-far-boot
+bounds: 304, 269, 15, 20
+gear-iron-boots-far-boot-back
+bounds: 321, 269, 12, 20
+gear-iron-boots-near-boot
+bounds: 335, 269, 15, 20
+gear-iron-boots-near-boot-back
+bounds: 352, 269, 12, 20
+gear-headwear-10010770-headwear
+bounds: 366, 269, 41, 20
+gear-headwear-10010770-headwear-back
+bounds: 409, 269, 41, 20
+gear-accessory-10010900-charm
+bounds: 452, 269, 25, 20
+gear-accessory-10010910-charm
+bounds: 479, 269, 25, 20
+gear-accessory-10010972-charm
+bounds: 2, 291, 25, 20
+gear-boots-10010985-far-boot
+bounds: 29, 291, 15, 20
+gear-boots-10010985-far-boot-back
+bounds: 46, 291, 15, 20
+gear-boots-10010985-near-boot
+bounds: 63, 291, 15, 20
+gear-boots-10010985-near-boot-back
+bounds: 80, 291, 15, 20
+gear-boots-10010992-far-boot
+bounds: 97, 291, 15, 20
+gear-boots-10010992-far-boot-back
+bounds: 114, 291, 15, 20
+gear-boots-10010992-near-boot
+bounds: 131, 291, 15, 20
+gear-boots-10010992-near-boot-back
+bounds: 148, 291, 15, 20
+gear-boots-10010996-far-boot
+bounds: 165, 291, 15, 20
+gear-boots-10010996-far-boot-back
+bounds: 182, 291, 12, 20
+gear-boots-10010996-near-boot
+bounds: 196, 291, 15, 20
+gear-boots-10010996-near-boot-back
+bounds: 213, 291, 12, 20
+gear-accessory-10011007-charm
+bounds: 227, 291, 25, 20
+gear-accessory-10011017-charm
+bounds: 254, 291, 25, 20
+gear-accessory-10000062-charm
+bounds: 281, 291, 25, 19
+gear-accessory-10000063-charm
+bounds: 308, 291, 25, 19
+gear-accessory-10000117-charm
+bounds: 335, 291, 25, 19
+gear-accessory-10010890-charm
+bounds: 362, 291, 25, 19
+gear-accessory-10010952-charm
+bounds: 389, 291, 25, 19
+gear-headwear-10010953-headwear
+bounds: 416, 291, 40, 19
+gear-headwear-10010953-headwear-back
+bounds: 458, 291, 40, 19
+gear-accessory-10010959-charm
+bounds: 2, 313, 25, 19
+gear-headwear-10010979-headwear
+bounds: 29, 313, 40, 19
+gear-headwear-10010979-headwear-back
+bounds: 71, 313, 40, 19
+gear-accessory-10010981-charm
+bounds: 113, 313, 25, 19
+gear-accessory-10010987-charm
+bounds: 140, 313, 25, 19
+gear-accessory-10010989-charm
+bounds: 167, 313, 25, 19
+gear-headwear-10010780-headwear
+bounds: 194, 313, 40, 17
+gear-headwear-10011003-headwear
+bounds: 236, 313, 40, 17
+gear-headwear-10011018-headwear
+bounds: 278, 313, 40, 17
+gear-headwear-10010800-headwear
+bounds: 320, 313, 40, 15
+gear-headwear-10010800-headwear-back
+bounds: 362, 313, 40, 15
+gear-headwear-10010830-headwear
+bounds: 404, 313, 40, 15
+gear-headwear-10010830-headwear-back
+bounds: 446, 313, 40, 15
+gear-sticky-hand-grip
+bounds: 488, 313, 10, 11
+gear-sticky-hand-grip-back
+bounds: 500, 313, 10, 11
+gear-sticky-hand-lamp
+bounds: 2, 334, 10, 11
+gear-sticky-hand-lamp-back
+bounds: 14, 334, 10, 11
+gear-headwear-10010780-headwear-back
+bounds: 26, 334, 40, 10
+gear-headwear-10011003-headwear-back
+bounds: 68, 334, 40, 10
+gear-headwear-10011018-headwear-back
+bounds: 110, 334, 40, 10
+gear-gloves-10000065-hand-grip
+bounds: 152, 334, 9, 9
+gear-gloves-10000065-hand-grip-back
+bounds: 163, 334, 9, 9
+gear-gloves-10000065-hand-lamp
+bounds: 174, 334, 9, 9
+gear-gloves-10000065-hand-lamp-back
+bounds: 185, 334, 9, 9
+gear-gloves-10000129-hand-grip
+bounds: 196, 334, 9, 9
+gear-gloves-10000129-hand-grip-back
+bounds: 207, 334, 9, 9
+gear-gloves-10000129-hand-lamp
+bounds: 218, 334, 9, 9
+gear-gloves-10000129-hand-lamp-back
+bounds: 229, 334, 9, 9
+gear-gloves-10010650-hand-grip
+bounds: 240, 334, 9, 9
+gear-gloves-10010650-hand-grip-back
+bounds: 251, 334, 9, 9
+gear-gloves-10010650-hand-lamp
+bounds: 262, 334, 9, 9
+gear-gloves-10010650-hand-lamp-back
+bounds: 273, 334, 9, 9
+gear-gloves-10010660-hand-grip
+bounds: 284, 334, 9, 9
+gear-gloves-10010660-hand-grip-back
+bounds: 295, 334, 9, 9
+gear-gloves-10010660-hand-lamp
+bounds: 306, 334, 9, 9
+gear-gloves-10010660-hand-lamp-back
+bounds: 317, 334, 9, 9
+gear-gloves-10010670-hand-grip
+bounds: 328, 334, 9, 9
+gear-gloves-10010670-hand-grip-back
+bounds: 339, 334, 9, 9
+gear-gloves-10010670-hand-lamp
+bounds: 350, 334, 9, 9
+gear-gloves-10010670-hand-lamp-back
+bounds: 361, 334, 9, 9
+gear-gloves-10010680-hand-grip
+bounds: 372, 334, 9, 9
+gear-gloves-10010680-hand-grip-back
+bounds: 383, 334, 9, 9
+gear-gloves-10010680-hand-lamp
+bounds: 394, 334, 9, 9
+gear-gloves-10010680-hand-lamp-back
+bounds: 405, 334, 9, 9
+gear-gloves-10010690-hand-grip
+bounds: 416, 334, 9, 9
+gear-gloves-10010690-hand-grip-back
+bounds: 427, 334, 9, 9
+gear-gloves-10010690-hand-lamp
+bounds: 438, 334, 9, 9
+gear-gloves-10010690-hand-lamp-back
+bounds: 449, 334, 9, 9
+gear-gloves-10010700-hand-grip
+bounds: 460, 334, 9, 9
+gear-gloves-10010700-hand-grip-back
+bounds: 471, 334, 9, 9
+gear-gloves-10010700-hand-lamp
+bounds: 482, 334, 9, 9
+gear-gloves-10010700-hand-lamp-back
+bounds: 493, 334, 9, 9
+gear-gloves-10010951-hand-grip
+bounds: 2, 347, 9, 9
+gear-gloves-10010951-hand-grip-back
+bounds: 13, 347, 9, 9
+gear-gloves-10010951-hand-lamp
+bounds: 24, 347, 9, 9
+gear-gloves-10010951-hand-lamp-back
+bounds: 35, 347, 9, 9
+gear-gloves-10010993-hand-grip
+bounds: 46, 347, 9, 9
+gear-gloves-10010993-hand-grip-back
+bounds: 57, 347, 9, 9
+gear-gloves-10010993-hand-lamp
+bounds: 68, 347, 9, 9
+gear-gloves-10010993-hand-lamp-back
+bounds: 79, 347, 9, 9
+gear-gloves-10011023-hand-grip
+bounds: 90, 347, 9, 9
+gear-gloves-10011023-hand-grip-back
+bounds: 101, 347, 9, 9
+gear-gloves-10011023-hand-lamp
+bounds: 112, 347, 9, 9
+gear-gloves-10011023-hand-lamp-back
+bounds: 123, 347, 9, 9
+gear-left-ring-10000118-ring-left
+bounds: 134, 347, 7, 8
+gear-left-ring-10000118-ring-left-back
+bounds: 143, 347, 7, 8
+gear-right-ring-10000118-ring-right
+bounds: 152, 347, 7, 8
+gear-right-ring-10000118-ring-right-back
+bounds: 161, 347, 7, 8
+gear-left-ring-10010930-ring-left
+bounds: 170, 347, 7, 8
+gear-left-ring-10010930-ring-left-back
+bounds: 179, 347, 7, 8
+gear-right-ring-10010930-ring-right
+bounds: 188, 347, 7, 8
+gear-right-ring-10010930-ring-right-back
+bounds: 197, 347, 7, 8
+gear-left-ring-10010940-ring-left
+bounds: 206, 347, 7, 8
+gear-left-ring-10010940-ring-left-back
+bounds: 215, 347, 7, 8
+gear-right-ring-10010940-ring-right
+bounds: 224, 347, 7, 8
+gear-right-ring-10010940-ring-right-back
+bounds: 233, 347, 7, 8
+gear-left-ring-10011016-ring-left
+bounds: 242, 347, 7, 8
+gear-left-ring-10011016-ring-left-back
+bounds: 251, 347, 7, 8
+gear-right-ring-10011016-ring-right
+bounds: 260, 347, 7, 8
+gear-right-ring-10011016-ring-right-back
+bounds: 269, 347, 7, 8
 hand-grip
-bounds: 238, 37, 7, 7
+bounds: 278, 347, 7, 7
 gear-hand-grip
-bounds: 247, 37, 7, 7
+bounds: 287, 347, 7, 7
 hand-grip-back
-bounds: 2, 83, 7, 7
+bounds: 296, 347, 7, 7
 gear-hand-grip-back
-bounds: 11, 83, 7, 7
+bounds: 305, 347, 7, 7
 hand-lamp
-bounds: 20, 83, 7, 7
+bounds: 314, 347, 7, 7
 gear-hand-lamp
-bounds: 29, 83, 7, 7
+bounds: 323, 347, 7, 7
 hand-lamp-back
-bounds: 38, 83, 7, 7
+bounds: 332, 347, 7, 7
 gear-hand-lamp-back
-bounds: 47, 83, 7, 7
+bounds: 341, 347, 7, 7
+gear-left-ring-10010961-ring-left
+bounds: 350, 347, 7, 7
+gear-left-ring-10010961-ring-left-back
+bounds: 359, 347, 7, 7
+gear-right-ring-10010961-ring-right
+bounds: 368, 347, 7, 7
+gear-right-ring-10010961-ring-right-back
+bounds: 377, 347, 7, 7
+gear-left-ring-10010984-ring-left
+bounds: 386, 347, 7, 7
+gear-left-ring-10010984-ring-left-back
+bounds: 395, 347, 7, 7
+gear-right-ring-10010984-ring-right
+bounds: 404, 347, 7, 7
+gear-right-ring-10010984-ring-right-back
+bounds: 413, 347, 7, 7
+gear-left-ring-10011000-ring-left
+bounds: 422, 347, 7, 7
+gear-left-ring-10011000-ring-left-back
+bounds: 431, 347, 7, 7
+gear-right-ring-10011000-ring-right
+bounds: 440, 347, 7, 7
+gear-right-ring-10011000-ring-right-back
+bounds: 449, 347, 7, 7
+gear-left-ring-10000061-ring-left
+bounds: 458, 347, 7, 6
+gear-left-ring-10000061-ring-left-back
+bounds: 467, 347, 7, 6
+gear-right-ring-10000061-ring-right
+bounds: 476, 347, 7, 6
+gear-right-ring-10000061-ring-right-back
+bounds: 485, 347, 7, 6
+gear-left-ring-10010920-ring-left
+bounds: 494, 347, 7, 6
+gear-left-ring-10010920-ring-left-back
+bounds: 503, 347, 7, 6
+gear-right-ring-10010920-ring-right
+bounds: 2, 358, 7, 6
+gear-right-ring-10010920-ring-right-back
+bounds: 11, 358, 7, 6
+gear-left-ring-10010950-ring-left
+bounds: 20, 358, 7, 6
+gear-left-ring-10010950-ring-left-back
+bounds: 29, 358, 7, 6
+gear-right-ring-10010950-ring-right
+bounds: 38, 358, 7, 6
+gear-right-ring-10010950-ring-right-back
+bounds: 47, 358, 7, 6
+gear-left-ring-10010955-ring-left
+bounds: 56, 358, 7, 6
+gear-left-ring-10010955-ring-left-back
+bounds: 65, 358, 7, 6
+gear-right-ring-10010955-ring-right
+bounds: 74, 358, 7, 6
+gear-right-ring-10010955-ring-right-back
+bounds: 83, 358, 7, 6
+gear-accessory-10000062-charm-back
+bounds: 92, 358, 19, 5
+gear-accessory-10000063-charm-back
+bounds: 113, 358, 19, 5
+gear-accessory-10000117-charm-back
+bounds: 134, 358, 19, 5
+gear-accessory-10000120-charm-back
+bounds: 155, 358, 19, 5
+gear-accessory-10000121-charm-back
+bounds: 176, 358, 19, 5
+gear-accessory-10010890-charm-back
+bounds: 197, 358, 19, 5
+gear-accessory-10010900-charm-back
+bounds: 218, 358, 19, 5
+gear-accessory-10010910-charm-back
+bounds: 239, 358, 19, 5
+gear-accessory-10010952-charm-back
+bounds: 260, 358, 19, 5
+gear-accessory-10010959-charm-back
+bounds: 281, 358, 19, 5
+gear-accessory-10010972-charm-back
+bounds: 302, 358, 19, 5
+gear-accessory-10010981-charm-back
+bounds: 323, 358, 19, 5
+gear-accessory-10010987-charm-back
+bounds: 344, 358, 19, 5
+gear-accessory-10010989-charm-back
+bounds: 365, 358, 19, 5
+gear-accessory-10011007-charm-back
+bounds: 386, 358, 19, 5
+gear-accessory-10011017-charm-back
+bounds: 407, 358, 19, 5

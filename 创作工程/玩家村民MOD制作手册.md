@@ -21,7 +21,9 @@
 
 **第一次制作可以直接运行「森林向导」。** 完整解压作者套件，在[村民示例目录](examples/forest-guide)打开终端，执行第 4 节的编译命令。将生成的 `bin/Release/netstandard2.1/Mods/forest-guide` 文件夹复制到游戏「模组 → 本地模组 → 复制路径」显示的目录。启用并重启，进入测试存档，在领地的村民名单中找「森林向导」。想先改一个值，可以把示例源码里的 `HirePrice` 从 100 改为 50，重新编译后用新存档查看雇佣价格。
 
-要看动画和换装，打开同一个工程的 `ForestGuideMod.cs`，把 `Appearance` 那一行从 `GuideLook.GameTemplate` 改成 `GuideLook.OriginalSpine`，重新编译、安装并重启。这次是青斗篷的自制骨架。改成 `GuideLook.RecoloredSpine` 会换上铜红衣装，并使用同一副骨架与动作。`forest-guide/courier.json` 包含可以直接查看的手骨、装备插槽和动作关键帧。进领地切换为随从，先装备平底锅，再换武器并攻击，观察握点和装备是否一起动。
+下载的森林向导工程默认使用青斗篷原创角色，已经做好八个装备栏的外观。招募后点「跟随」，打开背包的「随从」标签。先试着穿上狂战士铠甲、戴黏黏手套，再戴一顶帽子，观察肩、手和头部各自的变化。准备好两枚戒指后可分别戴上，再单独摘下一枚。
+
+想用铜红配色，在 `ForestGuideMod.cs` 把 `Appearance` 改为 `GuideLook.RecoloredSpine`；想从原版角色开始，选 `GuideLook.GameTemplate`。重新编译、安装并重启即可切换。三种路线共用同一个村民 ID。
 
 ## 2. 建立目录和清单
 
@@ -311,6 +313,35 @@ definition.Animations = new Dictionary<string, string>
 | `hurt`、`hold_WQ数字_FS`、`hold_WQ数字_BS` | 可选的受击与持武器姿态。 |
 
 动作名区分大小写，尤其是 `Watering`。骨架已有游戏原名的动作时，那一项可省略映射。如果素材没有受击动作，可省略 `hurt`。只做头像或立绘时，可保留原版地图外观，仅填写 `Avatar`、`Portrait` 并声明对应 PNG。
+
+### 八个装备栏怎样显示在角色身上
+
+可以直接编译完整示例体验，也可以只给自己的角色做一顶帽子或一套衣服。装备的战斗属性仍由游戏按玩家实际穿戴的道具结算。下面的设置只决定穿上以后画什么。测试八槽换装时，请使用已经支持按装备编号显示外观的游戏客户端。旧版客户端要先更新游戏，再重启加载模组。
+
+| 背包位置 | 作者使用的键 | 可以把美术放在哪里 |
+| --- | --- | --- |
+| 武器 | `Weapon` | 武器挂在手骨，使用游戏武器时保留 `WuQi` 握点。右侧「默认武器」是空手时回到的那把武器。 |
+| 衣服 | `Clothes` | 衣身、护胸和肩甲跟躯干，分别准备正面和背面。 |
+| 鞋子 | `Leg` | 两只靴子各跟一条腿，迈步时交错运动。 |
+| 手套 | `Hand` | 左右手分别戴上，握柄的位置留在手心。 |
+| 饰品 | `Accessory` | 可画胸前的项链、护符或胸针。 |
+| 头饰 | `Headwear` | 帽子、羽饰跟着头动，转身时仍保留角色自己的脸和头发。 |
+| 第一枚戒指 | `LeftRing` | 在一只手上建独立的戒指插槽。 |
+| 第二枚戒指 | `RightRing` | 在另一只手上建另一个插槽。这样即使同时戴两枚同款戒指，也能分别显示、分别摘下。 |
+
+**只做两件装备**时，先在自己的 Spine 骨架中画好两套皮肤，再把道具编号指向它们。使用随游戏发布的稳定道具 ID。下例用的是森林向导已经画好的皮肤名，可以直接在它的注册代码中试用。
+
+```csharp
+definition.EquipmentSkins = new Dictionary<string, string>
+{
+    ["Clothes/10010530"] = "gear/berserker", // 狂战士铠甲
+    ["Hand/10010977"] = "gear/sticky"        // 黏黏手套
+};
+```
+
+**要做完整换装**时可照用示例里的 `FittedGearExample.FittedGearMap.Create()`。按中文名称在索引中找到装备，在映射表里找到它所用的皮肤，再修改部件。索引收录这个版本可给随从穿戴的 222 件具名道具。武器直接取游戏内的武器外观，其余 103 件由示例提供合身造型。11 种戒指分别配有左右手外观。[装备名称和道具 ID](examples/forest-guide/equipment-index.json) · [完整换装映射](examples/forest-guide/FittedGearMap.cs)
+
+如果想给 AI 一个小任务，可以让它只改狂战士铠甲的肩部轮廓，并保持其他装备原样。美术源文件和映射表都在 `examples/forest-guide`。在该目录运行 `python courier_art.py --output my-art --write-mappings FittedGearMap.cs` 可重新生成图集、骨架和对应的 C# 映射表。把 `my-art` 中清单声明的文件放回 `forest-guide` 素材目录，再编译和试玩。图案绘制需要 Pillow，直接编译现成示例只需第 1 节的编译工具。[装备美术源码](examples/forest-guide/courier_gear.py)
 
 ### 调整比例、透明边缘和武器
 

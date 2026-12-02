@@ -33,7 +33,9 @@ namespace FrontierTale.Modding
         public IDictionary<string, string> AtlasTextures { get; set; }
         // 游戏动作名 → 模组动画名。attack 可用作各武器攻击动作的共同后备。
         public IDictionary<string, string> Animations { get; set; }
-        // 原版装备皮肤路径 → 新骨架皮肤名。Clothes/*、Hand/*、Leg/* 可分别指定该体型的通用衣服、手套、鞋。
+        // 原版装备皮肤路径 → 新骨架皮肤名；Clothes/*、Hand/*、Leg/* 可分别指定该体型的通用衣服、手套、鞋。
+        // 八栏均可使用“栏位/道具 ItemConfig ID”指定单件或“栏位/*”指定通用款。
+        // 栏位名为 Weapon、Clothes、Leg、Hand、Accessory、Headwear、LeftRing、RightRing。两枚戒指的可见部件分别绑到各自的插槽。
         public IDictionary<string, string> EquipmentSkins { get; set; }
         public string ProjectileBone { get; set; }
         #endregion

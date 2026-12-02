@@ -4,11 +4,13 @@ import json
 from pathlib import Path
 
 from PIL import Image, ImageColor, ImageDraw
+from courier_gear import make_equipment, save_mappings
 
 folder = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description='重新绘制小穗和阿烬的 Spine 图集、骨架和肖像。')
 parser.add_argument('--output',type=Path,help='输出目录；默认使用同目录的 forest-guide 或体验包的村民模组。')
 parser.add_argument('--cover',action='store_true',help='另存一张模组封面 preview.png。')
+parser.add_argument('--write-mappings',type=Path,help='同时生成可编译的 FittedGearMap.cs 装备映射。')
 options = parser.parse_args()
 example = folder / 'forest-guide'
 out = options.output or (example if example.is_dir() else folder.parent / '本地模组' / 'foglight-02-keeper')
@@ -195,13 +197,21 @@ cover.paste(fg, mask=fg.getchannel('A'))
 if options.cover or (options.output is None and not example.is_dir()):
     cover.save(out/'preview.png')
 
-page = Image.new('RGBA',(256,256))
-atlas = ['courier.png','size: 256, 256','filter: Nearest, Nearest','pma: false']
+# 同一物品的正面和背面共享一把骨架；两枚戒指用各自手指的挂点。
+equipment_index = json.loads((folder/'equipment-index.json').read_text(encoding='utf-8-sig'))
+gear_regions, gear_mappings = make_equipment(equipment_index, pieces)
+if options.write_mappings:
+    save_mappings(options.write_mappings,gear_mappings)
+page = Image.new('RGBA',(512,512))
+atlas = ['courier.png','size: 512, 512','filter: Nearest, Nearest','pma: false']
 pivots = {'far-boot':(31,55),'near-boot':(44,55),'coat':(37,59),'hood':(38,39),'lamp':(47,43)}
-art_pivots = dict(pivots, **{'hand-grip':(24,47), 'hand-lamp':(53,48)})
+art_pivots = dict(pivots, **{'hand-grip':(24,47),'hand-lamp':(53,48),
+                             'charm':pivots['coat'],'headwear':pivots['hood'],
+                             'ring-left':(53,48),'ring-right':(24,47)})
 skin_attachments = {name:{} for name in ['default','gear/clothes','gear/workcoat','gear/gloves','gear/boots']}
 cursor,row,y = 2,0,2
-for name,piece in pieces.items():
+# 按高度排布减少图集空隙。附件引用的是区域名，图块可独立重新排布。
+for name,piece in sorted(pieces.items(),key=lambda item:item[1].getbbox()[1]-item[1].getbbox()[3]):
     left,top,right,bottom=piece.getbbox()
     crop=piece.crop((left,top,right,bottom))
     w,h=crop.size
@@ -214,7 +224,9 @@ for name,piece in pieces.items():
     row=max(row,h)
     key=name.removeprefix('gear-')
     skin_name='default'
-    if name.startswith('gear-workcoat'):
+    if name in gear_regions:
+        skin_name,slot,key=gear_regions[name]
+    elif name.startswith('gear-workcoat'):
         key=key.replace('workcoat','coat')
         skin_name='gear/workcoat'
     elif name.startswith('gear-coat'):
@@ -229,7 +241,7 @@ for name,piece in pieces.items():
     # 使用相同的附件键，换装以后正背方向仍跟随同一段动画。
     if skin_name != 'default':
         region['path']=name
-    skin_attachments[skin_name].setdefault(slot,{})[key]=region
+    skin_attachments.setdefault(skin_name,{}).setdefault(slot,{})[key]=region
 page.save(out/'courier.png')
 (out/'courier.atlas').write_text('\n'.join(atlas)+'\n',encoding='utf8')
 
@@ -262,10 +274,16 @@ bones.extend([
     {'name':'hand-lamp','parent':'lamp','x':6,'y':-5},
 ])
 # 使用本人肩、腕、腿的装备图层；武器位于握持手套后方。
-slots = [{'name':name,'bone':name,'attachment':name} for name in pivots]
+slots = []
+for name in pivots:
+    slots.append({'name':name,'bone':name,'attachment':name})
+    if name=='coat': slots.append({'name':'charm','bone':'coat','attachment':'charm'})
+    if name=='hood': slots.append({'name':'headwear','bone':'hood','attachment':'headwear'})
 slots += [{'name':'WuQi','bone':'grip','attachment':'WuQi'},
           {'name':'hand-grip','bone':'hand-grip','attachment':'hand-grip'},
-          {'name':'hand-lamp','bone':'hand-lamp','attachment':'hand-lamp'}]
+          {'name':'hand-lamp','bone':'hand-lamp','attachment':'hand-lamp'},
+          {'name':'ring-left','bone':'hand-lamp','attachment':'ring-left'},
+          {'name':'ring-right','bone':'hand-grip','attachment':'ring-right'}]
 skeleton={'skeleton':{'hash':'foglight-courier-v1','spine':'4.2.00','width':54,'height':72},'bones':bones,
           'slots':slots,
           'skins':[{'name':name,'attachments':items} for name,items in skin_attachments.items()],
@@ -300,9 +318,10 @@ for action in ('idle','move','work','attack'):
     front_pose=skeleton['animations'][action]
     back_pose=dict(front_pose,bones=dict(front_pose['bones']))
     back_pose['slots']={slot:{'attachment':[{'name':slot+'-back'}]}
-                        for slot in ('hood','coat','far-boot','near-boot','hand-grip','hand-lamp')}
+                        for slot in ('hood','coat','far-boot','near-boot','hand-grip','hand-lamp',
+                                     'headwear','charm','ring-left','ring-right')}
     # 背朝镜头时手和提灯位于斗篷前侧，露在轮廓外的部分仍可见。
-    back_pose['drawOrder']=[{'offsets':[{'slot':'coat','offset':4},{'slot':'hood','offset':4}]}]
+    back_pose['drawOrder']=[{'offsets':[{'slot':slot,'offset':6} for slot in ('coat','charm','hood','headwear')]}]
     skeleton['animations'][action+'-back']=back_pose
 # 静止时的第一关键帧省略 time，命中时武器已经挥到前方。
 for action, keys in {

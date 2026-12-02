@@ -10,7 +10,7 @@ namespace ForestGuide
     {
         // 一次选择一种外观再编译，村民 ID、存档身份和招募逻辑都沿用同一份。
         private enum GuideLook { GameTemplate, OriginalSpine, RecoloredSpine }
-        private static readonly GuideLook Appearance = GuideLook.GameTemplate;
+        private static readonly GuideLook Appearance = GuideLook.OriginalSpine;
         #region 注册村民
         private ModContext context;
         private string villagerId;
@@ -51,12 +51,8 @@ namespace ForestGuide
                 };
                 // 远程武器从持握骨的位置发射，和手里的武器同步移动。
                 definition.ProjectileBone = "grip";
-                // 用向导自己的身体、手和脚画衣物；探索者皮甲另用一套专属衣装。
-                definition.EquipmentSkins = new Dictionary<string, string>
-                {
-                    ["Clothes/*"] = "gear/clothes", ["Hand/*"] = "gear/gloves", ["Leg/*"] = "gear/boots",
-                    ["Clothes/Cloth_TanSuoZhePiJia"] = "gear/workcoat"
-                };
+                // 向导的服装、饰品、头饰、双戒各有自己的挂点和专属外观，武器继续随握柄骨运动。
+                definition.EquipmentSkins = FittedGearExample.FittedGearMap.Create();
                 definition.Avatar = recolored ? "smith-avatar.png" : "courier-avatar.png";
                 definition.Portrait = recolored ? "smith-portrait.png" : "courier-portrait.png";
                 definition.Animations = new Dictionary<string, string>

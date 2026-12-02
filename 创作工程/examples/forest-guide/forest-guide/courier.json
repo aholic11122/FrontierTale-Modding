@@ -77,9 +77,19 @@
       "attachment": "coat"
     },
     {
+      "name": "charm",
+      "bone": "coat",
+      "attachment": "charm"
+    },
+    {
       "name": "hood",
       "bone": "hood",
       "attachment": "hood"
+    },
+    {
+      "name": "headwear",
+      "bone": "hood",
+      "attachment": "headwear"
     },
     {
       "name": "lamp",
@@ -100,12 +110,58 @@
       "name": "hand-lamp",
       "bone": "hand-lamp",
       "attachment": "hand-lamp"
+    },
+    {
+      "name": "ring-left",
+      "bone": "hand-lamp",
+      "attachment": "ring-left"
+    },
+    {
+      "name": "ring-right",
+      "bone": "hand-grip",
+      "attachment": "ring-right"
     }
   ],
   "skins": [
     {
       "name": "default",
       "attachments": {
+        "hood": {
+          "hood": {
+            "x": -1.0,
+            "y": 15.0,
+            "width": 50,
+            "height": 44
+          },
+          "hood-back": {
+            "x": -1.0,
+            "y": 15.0,
+            "width": 50,
+            "height": 44
+          }
+        },
+        "coat": {
+          "coat": {
+            "x": 1.5,
+            "y": 8.5,
+            "width": 41,
+            "height": 33
+          },
+          "coat-back": {
+            "x": 1.5,
+            "y": 8.5,
+            "width": 41,
+            "height": 33
+          }
+        },
+        "lamp": {
+          "lamp": {
+            "x": 7.5,
+            "y": -11.5,
+            "width": 19,
+            "height": 23
+          }
+        },
         "far-boot": {
           "far-boot": {
             "x": 2.0,
@@ -132,42 +188,6 @@
             "y": -8.0,
             "width": 12,
             "height": 20
-          }
-        },
-        "coat": {
-          "coat": {
-            "x": 1.5,
-            "y": 8.5,
-            "width": 41,
-            "height": 33
-          },
-          "coat-back": {
-            "x": 1.5,
-            "y": 8.5,
-            "width": 41,
-            "height": 33
-          }
-        },
-        "hood": {
-          "hood": {
-            "x": -1.0,
-            "y": 15.0,
-            "width": 50,
-            "height": 44
-          },
-          "hood-back": {
-            "x": -1.0,
-            "y": 15.0,
-            "width": 50,
-            "height": 44
-          }
-        },
-        "lamp": {
-          "lamp": {
-            "x": 7.5,
-            "y": -11.5,
-            "width": 19,
-            "height": 23
           }
         },
         "hand-grip": {
@@ -312,6 +332,2652 @@
             "width": 12,
             "height": 20,
             "path": "gear-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/berserker",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 9.5,
+            "width": 41,
+            "height": 33,
+            "path": "gear-berserker-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 9.5,
+            "width": 41,
+            "height": 33,
+            "path": "gear-berserker-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010420",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010420-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010420-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010440",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010440-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010440-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010470",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010470-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010470-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010520",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010520-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010520-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010550",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010550-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010550-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010560",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010560-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010560-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010620",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010620-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010620-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010640",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010640-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 7.5,
+            "width": 35,
+            "height": 31,
+            "path": "gear-clothes-10010640-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010790",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -0.5,
+            "y": 23.5,
+            "width": 47,
+            "height": 31,
+            "path": "gear-headwear-10010790-headwear"
+          },
+          "headwear-back": {
+            "x": -0.5,
+            "y": 23.5,
+            "width": 47,
+            "height": 31,
+            "path": "gear-headwear-10010790-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10000053",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10000053-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10000053-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10000115",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10000115-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10000115-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010421",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010421-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010421-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010422",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010422-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010422-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010423",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010423-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010423-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010424",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010424-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010424-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010425",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010425-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010425-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010430",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010430-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010430-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010450",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010450-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010450-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010460",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010460-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010460-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010480",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010480-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010480-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010490",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010490-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010490-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010500",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010500-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010500-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010510",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010510-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010510-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010540",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010540-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010540-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010570",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010570-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010570-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010580",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010580-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010580-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010590",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010590-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010590-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010600",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010600-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010600-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010610",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010610-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010610-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010630",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010630-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010630-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010820",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -0.5,
+            "y": 23.0,
+            "width": 47,
+            "height": 30,
+            "path": "gear-headwear-10010820-headwear"
+          },
+          "headwear-back": {
+            "x": -0.5,
+            "y": 23.0,
+            "width": 47,
+            "height": 30,
+            "path": "gear-headwear-10010820-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010957",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010957-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010957-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010958",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010958-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010958-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010969",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010969-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010969-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010983",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010983-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10010983-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10010986",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010986-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10010986-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10011022",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10011022-coat"
+          },
+          "coat-back": {
+            "x": 0.5,
+            "y": 8.0,
+            "width": 37,
+            "height": 30,
+            "path": "gear-clothes-10011022-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/clothes-10011032",
+      "attachments": {
+        "coat": {
+          "coat": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10011032-coat"
+          },
+          "coat-back": {
+            "x": -0.5,
+            "y": 8.0,
+            "width": 35,
+            "height": 30,
+            "path": "gear-clothes-10011032-coat-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010810",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -0.5,
+            "y": 21.0,
+            "width": 47,
+            "height": 26,
+            "path": "gear-headwear-10010810-headwear"
+          },
+          "headwear-back": {
+            "x": -0.5,
+            "y": 21.0,
+            "width": 47,
+            "height": 26,
+            "path": "gear-headwear-10010810-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10011014",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -0.5,
+            "y": 21.0,
+            "width": 47,
+            "height": 26,
+            "path": "gear-headwear-10011014-headwear"
+          },
+          "headwear-back": {
+            "x": -0.5,
+            "y": 21.0,
+            "width": 47,
+            "height": 26,
+            "path": "gear-headwear-10011014-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010760",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -0.5,
+            "y": 21.5,
+            "width": 49,
+            "height": 25,
+            "path": "gear-headwear-10010760-headwear"
+          },
+          "headwear-back": {
+            "x": -0.5,
+            "y": 21.5,
+            "width": 49,
+            "height": 25,
+            "path": "gear-headwear-10010760-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010966",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.5,
+            "y": 23.5,
+            "width": 47,
+            "height": 21,
+            "path": "gear-headwear-10010966-headwear"
+          },
+          "headwear-back": {
+            "x": -2.5,
+            "y": 23.5,
+            "width": 47,
+            "height": 21,
+            "path": "gear-headwear-10010966-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10000066",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10000066-far-boot"
+          },
+          "far-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10000066-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10000066-near-boot"
+          },
+          "near-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10000066-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10000067",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10000067-far-boot"
+          },
+          "far-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10000067-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10000067-near-boot"
+          },
+          "near-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10000067-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10000120",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.0,
+            "width": 25,
+            "height": 20,
+            "path": "gear-accessory-10000120-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10000120-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10000121",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.0,
+            "width": 25,
+            "height": 20,
+            "path": "gear-accessory-10000121-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10000121-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10010710",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010710-far-boot"
+          },
+          "far-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010710-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010710-near-boot"
+          },
+          "near-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010710-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10010730",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010730-far-boot"
+          },
+          "far-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010730-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010730-near-boot"
+          },
+          "near-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010730-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10010740",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010740-far-boot"
+          },
+          "far-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010740-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010740-near-boot"
+          },
+          "near-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010740-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/iron-boots",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-iron-boots-far-boot"
+          },
+          "far-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-iron-boots-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-iron-boots-near-boot"
+          },
+          "near-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-iron-boots-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010770",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.5,
+            "y": 23.0,
+            "width": 41,
+            "height": 20,
+            "path": "gear-headwear-10010770-headwear"
+          },
+          "headwear-back": {
+            "x": -2.5,
+            "y": 23.0,
+            "width": 41,
+            "height": 20,
+            "path": "gear-headwear-10010770-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010900",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.0,
+            "width": 25,
+            "height": 20,
+            "path": "gear-accessory-10010900-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010900-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010910",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.0,
+            "width": 25,
+            "height": 20,
+            "path": "gear-accessory-10010910-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010910-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010972",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.0,
+            "width": 25,
+            "height": 20,
+            "path": "gear-accessory-10010972-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010972-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10010985",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010985-far-boot"
+          },
+          "far-boot-back": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010985-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010985-near-boot"
+          },
+          "near-boot-back": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010985-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10010992",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010992-far-boot"
+          },
+          "far-boot-back": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010992-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010992-near-boot"
+          },
+          "near-boot-back": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010992-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/boots-10010996",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010996-far-boot"
+          },
+          "far-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010996-far-boot-back"
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.5,
+            "y": -8.0,
+            "width": 15,
+            "height": 20,
+            "path": "gear-boots-10010996-near-boot"
+          },
+          "near-boot-back": {
+            "x": 1.0,
+            "y": -8.0,
+            "width": 12,
+            "height": 20,
+            "path": "gear-boots-10010996-near-boot-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10011007",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.0,
+            "width": 25,
+            "height": 20,
+            "path": "gear-accessory-10011007-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10011007-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10011017",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.0,
+            "width": 25,
+            "height": 20,
+            "path": "gear-accessory-10011017-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10011017-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10000062",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10000062-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10000062-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10000063",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10000063-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10000063-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10000117",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10000117-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10000117-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010890",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10010890-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010890-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010952",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10010952-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010952-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010953",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.0,
+            "y": 22.5,
+            "width": 40,
+            "height": 19,
+            "path": "gear-headwear-10010953-headwear"
+          },
+          "headwear-back": {
+            "x": -2.0,
+            "y": 22.5,
+            "width": 40,
+            "height": 19,
+            "path": "gear-headwear-10010953-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010959",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10010959-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010959-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010979",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.0,
+            "y": 22.5,
+            "width": 40,
+            "height": 19,
+            "path": "gear-headwear-10010979-headwear"
+          },
+          "headwear-back": {
+            "x": -2.0,
+            "y": 22.5,
+            "width": 40,
+            "height": 19,
+            "path": "gear-headwear-10010979-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010981",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10010981-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010981-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010987",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10010987-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010987-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/accessory-10010989",
+      "attachments": {
+        "charm": {
+          "charm": {
+            "x": 0.5,
+            "y": 9.5,
+            "width": 25,
+            "height": 19,
+            "path": "gear-accessory-10010989-charm"
+          },
+          "charm-back": {
+            "x": 0.5,
+            "y": 13.5,
+            "width": 19,
+            "height": 5,
+            "path": "gear-accessory-10010989-charm-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010780",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.0,
+            "y": 11.5,
+            "width": 40,
+            "height": 17,
+            "path": "gear-headwear-10010780-headwear"
+          },
+          "headwear-back": {
+            "x": -2.0,
+            "y": 15.0,
+            "width": 40,
+            "height": 10,
+            "path": "gear-headwear-10010780-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10011003",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.0,
+            "y": 11.5,
+            "width": 40,
+            "height": 17,
+            "path": "gear-headwear-10011003-headwear"
+          },
+          "headwear-back": {
+            "x": -2.0,
+            "y": 15.0,
+            "width": 40,
+            "height": 10,
+            "path": "gear-headwear-10011003-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10011018",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.0,
+            "y": 11.5,
+            "width": 40,
+            "height": 17,
+            "path": "gear-headwear-10011018-headwear"
+          },
+          "headwear-back": {
+            "x": -2.0,
+            "y": 15.0,
+            "width": 40,
+            "height": 10,
+            "path": "gear-headwear-10011018-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010800",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.0,
+            "y": 17.5,
+            "width": 40,
+            "height": 15,
+            "path": "gear-headwear-10010800-headwear"
+          },
+          "headwear-back": {
+            "x": -2.0,
+            "y": 17.5,
+            "width": 40,
+            "height": 15,
+            "path": "gear-headwear-10010800-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/headwear-10010830",
+      "attachments": {
+        "headwear": {
+          "headwear": {
+            "x": -2.0,
+            "y": 17.5,
+            "width": 40,
+            "height": 15,
+            "path": "gear-headwear-10010830-headwear"
+          },
+          "headwear-back": {
+            "x": -2.0,
+            "y": 17.5,
+            "width": 40,
+            "height": 15,
+            "path": "gear-headwear-10010830-headwear-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/sticky",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.0,
+            "y": -0.5,
+            "width": 10,
+            "height": 11,
+            "path": "gear-sticky-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.0,
+            "y": -0.5,
+            "width": 10,
+            "height": 11,
+            "path": "gear-sticky-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.0,
+            "y": -0.5,
+            "width": 10,
+            "height": 11,
+            "path": "gear-sticky-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.0,
+            "y": -0.5,
+            "width": 10,
+            "height": 11,
+            "path": "gear-sticky-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10000065",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000065-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000065-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000065-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000065-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10000129",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000129-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000129-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000129-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10000129-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010650",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010650-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010650-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010650-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010650-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010660",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010660-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010660-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010660-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010660-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010670",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010670-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010670-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010670-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010670-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010680",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010680-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010680-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010680-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010680-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010690",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010690-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010690-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010690-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010690-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010700",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010700-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010700-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010700-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010700-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010951",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010951-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010951-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010951-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010951-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10010993",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010993-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010993-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010993-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10010993-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/gloves-10011023",
+      "attachments": {
+        "hand-grip": {
+          "hand-grip": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10011023-hand-grip"
+          },
+          "hand-grip-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10011023-hand-grip-back"
+          }
+        },
+        "hand-lamp": {
+          "hand-lamp": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10011023-hand-lamp"
+          },
+          "hand-lamp-back": {
+            "x": 0.5,
+            "y": -0.5,
+            "width": 9,
+            "height": 9,
+            "path": "gear-gloves-10011023-hand-lamp-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10000118",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10000118-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10000118-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10000118",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10000118-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10000118-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10010930",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10010930-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10010930-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10010930",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10010930-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10010930-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10010940",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10010940-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10010940-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10010940",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10010940-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10010940-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10011016",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10011016-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-left-ring-10011016-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10011016",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10011016-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": 0.0,
+            "width": 7,
+            "height": 8,
+            "path": "gear-right-ring-10011016-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10010961",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-left-ring-10010961-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-left-ring-10010961-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10010961",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-right-ring-10010961-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-right-ring-10010961-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10010984",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-left-ring-10010984-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-left-ring-10010984-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10010984",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-right-ring-10010984-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-right-ring-10010984-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10011000",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-left-ring-10011000-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-left-ring-10011000-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10011000",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-right-ring-10011000-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": -0.5,
+            "width": 7,
+            "height": 7,
+            "path": "gear-right-ring-10011000-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10000061",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10000061-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10000061-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10000061",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10000061-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10000061-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10010920",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10010920-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10010920-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10010920",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10010920-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10010920-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10010950",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10010950-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10010950-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10010950",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10010950-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10010950-ring-right-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/left-ring-10010955",
+      "attachments": {
+        "ring-left": {
+          "ring-left": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10010955-ring-left"
+          },
+          "ring-left-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-left-ring-10010955-ring-left-back"
+          }
+        }
+      }
+    },
+    {
+      "name": "gear/right-ring-10010955",
+      "attachments": {
+        "ring-right": {
+          "ring-right": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10010955-ring-right"
+          },
+          "ring-right-back": {
+            "x": 1.5,
+            "y": -1.0,
+            "width": 7,
+            "height": 6,
+            "path": "gear-right-ring-10010955-ring-right-back"
           }
         }
       }
@@ -744,6 +3410,34 @@
               "name": "hand-lamp-back"
             }
           ]
+        },
+        "headwear": {
+          "attachment": [
+            {
+              "name": "headwear-back"
+            }
+          ]
+        },
+        "charm": {
+          "attachment": [
+            {
+              "name": "charm-back"
+            }
+          ]
+        },
+        "ring-left": {
+          "attachment": [
+            {
+              "name": "ring-left-back"
+            }
+          ]
+        },
+        "ring-right": {
+          "attachment": [
+            {
+              "name": "ring-right-back"
+            }
+          ]
         }
       },
       "drawOrder": [
@@ -751,11 +3445,19 @@
           "offsets": [
             {
               "slot": "coat",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "charm",
+              "offset": 6
             },
             {
               "slot": "hood",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "headwear",
+              "offset": 6
             }
           ]
         }
@@ -893,6 +3595,34 @@
               "name": "hand-lamp-back"
             }
           ]
+        },
+        "headwear": {
+          "attachment": [
+            {
+              "name": "headwear-back"
+            }
+          ]
+        },
+        "charm": {
+          "attachment": [
+            {
+              "name": "charm-back"
+            }
+          ]
+        },
+        "ring-left": {
+          "attachment": [
+            {
+              "name": "ring-left-back"
+            }
+          ]
+        },
+        "ring-right": {
+          "attachment": [
+            {
+              "name": "ring-right-back"
+            }
+          ]
         }
       },
       "drawOrder": [
@@ -900,11 +3630,19 @@
           "offsets": [
             {
               "slot": "coat",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "charm",
+              "offset": 6
             },
             {
               "slot": "hood",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "headwear",
+              "offset": 6
             }
           ]
         }
@@ -1026,6 +3764,34 @@
               "name": "hand-lamp-back"
             }
           ]
+        },
+        "headwear": {
+          "attachment": [
+            {
+              "name": "headwear-back"
+            }
+          ]
+        },
+        "charm": {
+          "attachment": [
+            {
+              "name": "charm-back"
+            }
+          ]
+        },
+        "ring-left": {
+          "attachment": [
+            {
+              "name": "ring-left-back"
+            }
+          ]
+        },
+        "ring-right": {
+          "attachment": [
+            {
+              "name": "ring-right-back"
+            }
+          ]
         }
       },
       "drawOrder": [
@@ -1033,11 +3799,19 @@
           "offsets": [
             {
               "slot": "coat",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "charm",
+              "offset": 6
             },
             {
               "slot": "hood",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "headwear",
+              "offset": 6
             }
           ]
         }
@@ -1165,6 +3939,34 @@
               "name": "hand-lamp-back"
             }
           ]
+        },
+        "headwear": {
+          "attachment": [
+            {
+              "name": "headwear-back"
+            }
+          ]
+        },
+        "charm": {
+          "attachment": [
+            {
+              "name": "charm-back"
+            }
+          ]
+        },
+        "ring-left": {
+          "attachment": [
+            {
+              "name": "ring-left-back"
+            }
+          ]
+        },
+        "ring-right": {
+          "attachment": [
+            {
+              "name": "ring-right-back"
+            }
+          ]
         }
       },
       "drawOrder": [
@@ -1172,11 +3974,19 @@
           "offsets": [
             {
               "slot": "coat",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "charm",
+              "offset": 6
             },
             {
               "slot": "hood",
-              "offset": 4
+              "offset": 6
+            },
+            {
+              "slot": "headwear",
+              "offset": 6
             }
           ]
         }
