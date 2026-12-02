@@ -1,0 +1,673 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "开拓物语创作工程 v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "kind": {
+      "enum": [
+        "assets",
+        "map"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      },
+      "maxItems": 16384
+    },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tile"
+      },
+      "maxItems": 65536
+    },
+    "lighting": {
+      "enum": [
+        "Normal",
+        "FixedNight",
+        "FixedDay",
+        0,
+        1,
+        2
+      ]
+    },
+    "isBaseMap": {
+      "type": "boolean"
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "source": {
+          "enum": [
+            "draft",
+            "package"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "copy",
+            "sync"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "mode"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "kind",
+    "title",
+    "objects"
+  ],
+  "$defs": {
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "role": {
+          "enum": [
+            "prop",
+            "tile",
+            "shape",
+            "monster",
+            "merchant",
+            "encounter",
+            "placement",
+            "exit",
+            "region",
+            "spawn"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "minimum": -32768,
+          "maximum": 32768
+        },
+        "y": {
+          "type": "number",
+          "minimum": -32768,
+          "maximum": 32768
+        },
+        "z": {
+          "type": "number",
+          "minimum": -32768,
+          "maximum": 32768
+        },
+        "pitch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 359
+        },
+        "yaw": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 359
+        },
+        "roll": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 359
+        },
+        "modelPitch": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "modelYaw": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "modelRoll": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "scaleX": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "scaleY": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "scaleZ": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "modelScaleX": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "modelScaleY": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "modelScaleZ": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "flipped": {
+          "type": "boolean"
+        },
+        "adsorption": {
+          "type": "boolean"
+        },
+        "walkable": {
+          "type": "boolean"
+        },
+        "jumpLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "template": {
+          "const": "platform1"
+        },
+        "builtin": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "monster": {
+          "$ref": "#/$defs/monster"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "destination": {
+          "$ref": "#/$defs/reference"
+        },
+        "landing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -32768,
+              "maximum": 32768
+            },
+            "y": {
+              "type": "number",
+              "minimum": -32768,
+              "maximum": 32768
+            },
+            "z": {
+              "type": "number",
+              "minimum": -32768,
+              "maximum": 32768
+            }
+          },
+          "required": []
+        },
+        "travelTrigger": {
+          "type": "boolean"
+        },
+        "wallSize": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0.000001,
+              "maximum": 1024
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.000001,
+              "maximum": 1024
+            },
+            "z": {
+              "type": "number",
+              "minimum": 0.000001,
+              "maximum": 1024
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "gameDestination": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "portal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "spawn": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32767
+            }
+          },
+          "required": [
+            "portal"
+          ]
+        },
+        "shop": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "goods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "stock": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999
+              },
+              "price": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000
+              }
+            },
+            "required": [
+              "item"
+            ]
+          }
+        },
+        "usePresetShop": {
+          "type": "boolean"
+        },
+        "spawnSettings": {
+          "$ref": "#/$defs/spawnSettings"
+        },
+        "propSettings": {
+          "$ref": "#/$defs/propSettings"
+        },
+        "art": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "template",
+                "sprite"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+            },
+            "tint": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "autoEdges": {
+          "type": "boolean"
+        },
+        "png": {
+          "type": "string",
+          "pattern": "^(?![A-Za-z]:|/)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[pP][nN][gG]$"
+        },
+        "atlasFile": {
+          "type": "string",
+          "pattern": "^(?![A-Za-z]:|/)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.[pP][nN][gG]$"
+        },
+        "modelFile": {
+          "type": "string",
+          "pattern": "\\.(obj|fbx|OBJ|FBX)$"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "name"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "package": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^(current|[a-f0-9]{64})$"
+        }
+      },
+      "required": [
+        "package",
+        "id",
+        "revision"
+      ]
+    },
+    "rewardList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "chance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "maxItems": 24
+    },
+    "monster": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "tint": { "type": "string", "pattern": "^#[a-fA-F0-9]{6}$" },
+        "style": { "enum": ["quick","heavy"] },
+        "talent": { "enum": ["shield","recover"] },
+        "attackValue": { "type": "number", "minimum": 0, "maximum": 100000 },
+        "rewards": { "$ref": "#/$defs/rewardList" },
+        "sdk": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]{1,100}:[a-zA-Z0-9_.-]{1,80}$"
+        },
+        "health": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 100
+        },
+        "attack": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 100
+        }
+      },
+      "required": []
+    },
+    "tile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": -32768,
+          "maximum": 32768
+        },
+        "z": {
+          "type": "integer",
+          "minimum": -32768,
+          "maximum": 32768
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": -32768,
+          "maximum": 32768
+        },
+        "rule": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "builtin": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "shape": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ]
+    },
+    "spawnSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "monster": {
+                "$ref": "#/$defs/monster"
+              },
+              "origin": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": []
+          }
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "initial": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "const": 0
+            },
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 86400
+            }
+          ]
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "usePreset": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "propSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prefab": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$"
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "rise",
+                "spin",
+                "fall",
+                "clamp",
+                "clip"
+              ]
+            },
+            "part": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 32767
+            },
+            "other": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 32767
+            },
+            "clip": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32767
+            },
+            "axis": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "hit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
+        "tuning": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "rewards": { "$ref": "#/$defs/rewardList" },
+        "gatherHealth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "gatherTool": {
+          "enum": [
+            0,
+            2,
+            3
+          ]
+        }
+      },
+      "required": [
+        "prefab"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "code",
+  "sdkVersion": 1,
+  "id": "example.patrol",
+  "title": "林地巡逻怪",
+  "version": "1.0.0",
+  "assembly": "PatrolMod.dll",
+  "entryType": "Example.MonsterMod.PatrolMod",
+  "files": []
+}

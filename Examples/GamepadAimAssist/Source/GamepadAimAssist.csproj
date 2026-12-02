@@ -4,9 +4,14 @@
     <Version>1.0.2</Version>
     <LangVersion>9.0</LangVersion>
     <DebugType>none</DebugType>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
     <GameAssemblies>$(GameDir)/FrontierTale_Data/Managed</GameAssemblies>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="$(GameAssemblies)/mscorlib.dll;$(GameAssemblies)/netstandard.dll;$(GameAssemblies)/System.dll;$(GameAssemblies)/System.Core.dll">
+      <Private>false</Private>
+    </Reference>
     <Reference Include="$(GameAssemblies)/FrontierTale.ModSDK.dll;$(GameAssemblies)/Assembly-CSharp.dll;$(GameAssemblies)/UnityEngine.CoreModule.dll;$(GameAssemblies)/UnityEngine.UIModule.dll;$(GameAssemblies)/UnityEngine.UI.dll;$(GameAssemblies)/Unity.TextMeshPro.dll;$(GameAssemblies)/Unity.InputSystem.dll">
       <Private>false</Private>
       <ExternallyResolved>true</ExternallyResolved>

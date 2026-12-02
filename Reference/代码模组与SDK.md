@@ -61,3 +61,20 @@
 入口类型须为公开、可无参构造的 `GameMod` 子类。入口 DLL 最大 16 MiB。清单的 `files` 最多列 64 个附加文件，每个最大 64 MiB，可用扩展名为 `.cfg`、`.json`、`.bundle`、`.png`。游戏已经提供 SDK 和 Unity 程序集，发布时只带作者自己的入口 DLL 与资源。
 
 游戏版本更新后，直接依赖游戏内部类、方法或预制体节点路径的功能需要用新版实际验证。辅助瞄准示例中，手柄开火取点和设置页导航属于这类依赖。[SDK 接口源码](../SDK/GameMod.cs) · [辅助瞄准源码](../Examples/GamepadAimAssist/Source/AimAssistMod.cs)
+
+## 自定义村民与随从
+
+引用套件附带的 `SDK/FrontierTale.ModSDK.dll`。在 `GameMod.Load` 中用 `RegisterVillager(ModVillagerDefinition)` 注册，在进入存档后从主线程调用 `UnlockVillagerAsync` 将角色加入待雇佣名单。清单使用 `sdkVersion: 1`。
+
+```csharp
+var villagerId = context.RegisterVillager(new ModVillagerDefinition
+{
+    Id = "forest-guide",
+    TemplateNpcId = 29000010,
+    Name = "森林向导",
+    HirePrice = 100
+});
+// 在进入存档后的事件或交互中调用 await context.UnlockVillagerAsync(villagerId)
+```
+
+仅替换外观时可用 `AtlasTextures` 沿用模板骨架和动作。导入自定义骨架可设置 `RawSpine`，将 Spine 4.2 JSON、atlas 和所有 PNG 列入清单，并通过 `Animations` 映射待机、移动、倒地、睡眠、工作和攻击动作。原始资源不需要构建 AssetBundle。发布后保持模组 ID 与角色 ID 稳定，以便读档恢复原角色。

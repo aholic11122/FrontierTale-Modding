@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": 1,
+  "type": "code",
+  "id": "yourname.forest-guide",
+  "version": "1.0.0",
+  "title": "森林向导",
+  "description": "进入存档后自动解锁，可在领地雇佣的森林向导。",
+  "assembly": "ForestGuideMod.dll",
+  "entryType": "ForestGuide.ForestGuideMod",
+  "files": []
+}

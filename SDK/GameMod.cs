@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace FrontierTale.Modding
@@ -18,6 +19,18 @@ namespace FrontierTale.Modding
         public abstract string Folder { get; }
         public abstract RectTransform OpenWindow(string name);
         public abstract void CloseWindow(string name);
+        public virtual string RegisterVillager(ModVillagerDefinition definition)
+            => throw new NotSupportedException();
+        public virtual Task<ModVillagerUnlockResult> UnlockVillagerAsync(string villagerId)
+            => throw new NotSupportedException();
+        public virtual void RegisterMonster(ModMonsterDefinition definition)
+            => throw new NotSupportedException();
+        public virtual string RegisterSkill(ModSkillDefinition definition, Func<ModSkillEffect> factory = null)
+            => throw new NotSupportedException();
+        public virtual string RegisterBuff(ModBuffDefinition definition, Func<ModBuffEffect> factory = null)
+            => throw new NotSupportedException();
+        public virtual bool ApplyBuff(string buffId, Transform target, Transform source = null) => false;
+        public virtual bool RemoveBuff(string buffId, Transform target) => false;
         // 为自行发现的原版 UI 节点创建子节点，由模组掌握布局，卸载时自动回收。
         public abstract RectTransform Attach(RectTransform parent, string name);
     }

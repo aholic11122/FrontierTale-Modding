@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>PatrolMod</AssemblyName>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <UnityManaged Condition="'$(UnityManaged)' == ''">$(GameDir)/FrontierTale_Data/Managed</UnityManaged>
+    <MonoManaged Condition="'$(MonoManaged)' == ''">$(UnityManaged)</MonoManaged>
+    <NetStandardAssembly Condition="'$(NetStandardAssembly)' == ''">$(MonoManaged)/netstandard.dll</NetStandardAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="netstandard"><HintPath>$(NetStandardAssembly)</HintPath><Private>false</Private></Reference>
+    <Reference Include="mscorlib"><HintPath>$(MonoManaged)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(MonoManaged)/System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FrontierTale.ModSDK"><HintPath>../../lib/FrontierTale.ModSDK.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManaged)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <None Update="manifest.json" CopyToOutputDirectory="PreserveNewest" />
+    <RuneResource Include="../rune/manifest.json;../rune/rune.json;../rune/rune.atlas;../rune/rune.png" />
+  </ItemGroup>
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(UnityManaged)/UnityEngine.CoreModule.dll') or !Exists('$(NetStandardAssembly)')" Text="请用 -p:GameDir 指定包含 FrontierTale_Data/Managed 的 Windows Mono 游戏目录。" />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)../../lib/FrontierTale.ModSDK.dll')" Text="请完整解压作者套件，保留创作工程/lib 和 examples 的相对位置。" />
+  </Target>
+  <Target Name="PackageExamples" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);$(MSBuildThisFileDirectory)manifest.json" DestinationFolder="$(TargetDir)Mods/patrol" />
+    <Copy SourceFiles="$(TargetPath);@(RuneResource)" DestinationFolder="$(TargetDir)Mods/rune" />
+  </Target>
+</Project>

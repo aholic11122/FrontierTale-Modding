@@ -1,0 +1,60 @@
+{
+  "skeleton": {
+    "hash": "rune-public-v1",
+    "spine": "4.2.00",
+    "width": 32,
+    "height": 32
+  },
+  "bones": [
+    {
+      "name": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "rune",
+      "bone": "root",
+      "attachment": "rune"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "rune": {
+          "rune": {
+            "type": "region",
+            "path": "rune",
+            "y": 16,
+            "width": 32,
+            "height": 32
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "idle": {
+      "bones": {
+        "root": {
+          "translate": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 0.5,
+              "x": 0,
+              "y": 1.5
+            },
+            {
+              "time": 1,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

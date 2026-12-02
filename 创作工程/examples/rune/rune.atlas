@@ -1,0 +1,6 @@
+rune.png
+size: 32, 32
+filter: Nearest, Nearest
+pma: false
+rune
+bounds: 0, 0, 32, 32

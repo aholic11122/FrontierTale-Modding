@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "type": "code",
+  "sdkVersion": 1,
+  "id": "example.rune",
+  "title": "林间符文",
+  "version": "1.0.0",
+  "assembly": "PatrolMod.dll",
+  "entryType": "Example.MonsterMod.RuneMod",
+  "files": [
+    "rune.json",
+    "rune.atlas",
+    "rune.png"
+  ]
+}
