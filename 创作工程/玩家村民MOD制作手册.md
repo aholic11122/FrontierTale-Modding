@@ -21,6 +21,8 @@
 
 **第一次制作可以直接运行「森林向导」。** 完整解压作者套件，在[村民示例目录](examples/forest-guide)打开终端，执行第 4 节的编译命令。将生成的 `bin/Release/netstandard2.1/Mods/forest-guide` 文件夹复制到游戏「模组 → 本地模组 → 复制路径」显示的目录。启用并重启，进入测试存档，在领地的村民名单中找「森林向导」。想先改一个值，可以把示例源码里的 `HirePrice` 从 100 改为 50，重新编译后用新存档查看雇佣价格。
 
+要看动画和换装，打开同一个工程的 `ForestGuideMod.cs`，把 `Appearance` 那一行从 `GuideLook.GameTemplate` 改成 `GuideLook.OriginalSpine`，重新编译、安装并重启。这次是青斗篷的自制骨架。改成 `GuideLook.RecoloredSpine` 会换上铜红衣装，并使用同一副骨架与动作。`forest-guide/courier.json` 包含可以直接查看的手骨、装备插槽和动作关键帧。进领地切换为随从，先装备平底锅，再换武器并攻击，观察握点和装备是否一起动。
+
 ## 2. 建立目录和清单
 
 在游戏目录外新建工作目录。照着下面的结构建文件。`ForestGuideMod.dll` 会在第 4 节生成，`preview.png` 可留到准备投稿时再做。
@@ -271,7 +273,7 @@ definition.RawSpine = new ModVillagerRawSpine
 {
     SkeletonJson = "guide.json",
     Atlas = "guide.atlas",
-    Scale = 0.01f
+    StandingHeight = 3.0f  // 接近普通村民的站立身高
 };
 
 definition.Avatar = "guide-avatar.png";
@@ -312,10 +314,19 @@ definition.Animations = new Dictionary<string, string>
 
 ### 调整比例、透明边缘和武器
 
-- **比例。** `Scale` 默认为 `0.01f`。先把角色和原版村民放在一起比较，再微调数值。检查站立脚底、床上睡姿以及转向后的模型位置。
+- **先定身高，再看脚底。** 做普通身形的原创随从，可以从 `RawSpine.StandingHeight = 3.0f` 开始。游戏在注册时测量正面待机动作第一帧的可见附件，然后等比缩放骨长、皮肤附件和动作位移。把两脚落点画在骨架原点的 Y = 0 附近，第一帧只展示正常站姿，让特效、过头的武器在后面的动作中出现。小个子或巨人可填写自己的身高。沿用游戏骨架换贴图时，直接保留模板的比例。
+- **进游戏对照。** 把新村民与原版村民放在同一块平地、同一镜头下，看头顶和脚底。然后在角色页点跟随，换武器走几步并攻击。身高应和领地里一致，握点应随手骨运动。曾经按每像素大小制作的旧包可以继续用 `Scale`（默认 `0.01f`）。`StandingHeight` 和新增的角色档案字段需要游戏自带的 SDK 提供对应属性，给旧客户端制作时使用对应版本支持的字段。
 - **透明边缘。** 游戏默认按图集每页的 `pma` 标志识别预乘 Alpha。没有标志的页按直通 Alpha 处理。如果贴图导出选项与图集标志不一致，在 `RawSpine` 中将 `PremultipliedAlpha` 明确设为 `true` 或 `false`。先确认贴图导出选项，再调整这个开关。
 - **基础皮肤。** 多套皮肤可以用 `BodySkin` 选择一套。填 Spine 里的皮肤名，普通默认皮肤可以留空。
-- **装备外观。** 用 `EquipmentSkins` 将游戏装备皮肤路径映射到自制骨架里的皮肤。该皮肤所用的 Spine 插槽决定武器或衣服出现在哪里。缺少同名皮肤时，游戏依然按装备计算属性，自定义模型可能看不到该装备外观。
+- **只换贴图。** 沿用模板骨架时保留它的插槽、动作和装备皮肤。把一个村民设为随从，在武器栏装上平底锅，检查她手上是否出现锅，再换另一把武器。
+- **给原创骨架装上游戏武器。** 在 Spine 的手骨下建一个插槽，取名 `WuQi`，设置姿势中的附件名也填 `WuQi`。手骨可以叫自己的名字。在挥击、走路等动作中给这根骨打关键帧。游戏换装时把当前武器的原版附件挂到这个槽，挥动哪只手、握把的朝向和手指的前后层次由你的骨架决定。下面是 Spine 骨架文件中一项插槽的写法，`grip` 是作者已建好的骨骼。
+
+  ```json
+  {"name":"WuQi","bone":"grip","attachment":"WuQi"}
+  ```
+
+- **衣服、手套和鞋。** 想复用游戏装备，分别给衣服留 `YiFu`（正面附件 `YiFu_F`、背面 `YiFu_B`），给手套留 `F_HandL` / `F_HandR`（`Shou_L1` / `Shou_R1`），给鞋留 `LegL` / `LegR`（`Tui_F` / `Tui_B`）。把槽挂到对应身体骨，正背面附件由自己的动画切换。裙摆可使用 `QunKu_R` 槽及 `QunKu_F`、`QunKu_B` 附件。要保留装备原来的多骨蒙皮，对应的绑定骨也需同名且坐标轴相符。单骨挂点会按原装备的绑定姿势显示，并随该挂点运动。
+- **自己画装备。** 可以为一把指定武器单独画皮肤，例如 `EquipmentSkins["Weapon/WQ2_PingDiGuo"] = "my-pan"`。游戏优先使用你指定的皮肤，其次查找骨架中的同名装备皮肤。两者都没有时，按前面的插槽取原版装备。测试时先穿上，再卸下，确认回到角色原来的外观；随从卸下手持武器时按游戏规则切回默认武器。
 - **远程与命中。** `ProjectileBone` 可填枪口或持弓发射点的骨骼名。攻击动画可以加一个 `pre_attack_split` 事件，让游戏按这一帧安排命中或发射。省略此事件时沿用现有的零前摇处理。先试常规攻击，再试你准备支持的远程武器。
 
 完成修改后，重新编译 DLL，复制整份模组目录，重启并沿用第 5 节的测试流程。已有匹配游戏版本的 Windows AssetBundle 时，仍可用 `Bundle` 和 `SkeletonData` 加载。选用这一方式时，`Avatar`、`Portrait` 填包内资源路径，清单声明 `.bundle`。同一角色地图外观从 `RawSpine`、`SkeletonData` 或 `AtlasTextures` 中选一种，`AtlasTextures` 用于沿用原版骨架并替换原版图集页。
@@ -327,12 +338,27 @@ definition.Animations = new Dictionary<string, string>
 | `Id` | 模组内唯一的村民短 ID。使用 1 至 80 位英文字母、数字、点、下划线和连字符，区分大小写。 |
 | `TemplateNpcId` | 原版模板的 NPC 配置 ID，示例用 `29000010`。工作技艺、基础战斗属性等未覆盖字段按模板取值。 |
 | `Name`、`Description` | 角色名和村民面板简介。必填 `Name`。 |
+| `Age`、`Race`、`Sign`、`Personality` | 角色页的年龄、种族、星座、人格。年龄以岁为单位，填非负整数。后三项写面向玩家的名称。未填写的身份项目显示「—」。 |
+| `AbilityDescription` | 在「能力」下说明这名村民实际上能做什么，例如「伐木技艺 6，可到伐木场工作」。另在 `FellingSkill` 填 6 使派工生效。留空时收起该栏，个人简介仍显示在「信息」里。 |
 | `DailyDialogue` | 一条可重复交谈的日常对白。 |
 | `HirePrice` | 雇佣价格，填非负整数。`0` 表示免费。 |
 | `SleepTime` | 格式为 `开始小时_结束小时`。`22_6` 表示 22 点至次日 6 点，`0_0` 表示不睡觉。省略该字段时继承模板作息。 |
 | `BuildSpeed`、`MagicSkill`、`ClearSkill` | 建造、魔法和清洁技艺，用非负整数覆盖模板值。 |
 | `WormSkill`、`ExploitSkill`、`FellingSkill`、`BreedSkill`、`PlantingSkill` | 养虫、开采、伐木、养殖和种植技艺。 |
 | `MaxHealth`、`MaxMana`、`Attack`、`MoveSpeed` | 生命、魔力、基础攻击和移动速度。生命与移动速度须为正数，魔力和攻击可填零。 |
+
+要做一位只擅长伐木的村民，可以在注册前这样填写。工作数值大于 0 时，角色页显示对应的技艺图标。省略某项工作数值会沿用模板能力。填 0 可关闭那项技艺。
+
+```csharp
+definition.Age = 32;
+definition.Race = "人类";
+definition.Sign = "金牛座";
+definition.Personality = "沉稳";
+definition.AbilityDescription = "伐木技艺 6，可到伐木场工作。";
+definition.FellingSkill = 6;
+definition.MagicSkill = definition.ClearSkill = definition.WormSkill = 0;
+definition.ExploitSkill = definition.BreedSkill = definition.PlantingSkill = 0;
+```
 
 要做多语言，在注册前补上下面的配置。`zh_CN`、`zh_TW`、`en_US`、`ja_JP` 均可使用。角色切换语言时按对应翻译显示，缺少的字段使用原文。
 
@@ -343,6 +369,8 @@ definition.Translations = new Dictionary<string, ModVillagerTranslation>
     {
         Name = "Forest Guide",
         Description = "A guide who knows the forest paths.",
+        Race = "Human", Sign = "Taurus", Personality = "Steadfast",
+        AbilityDescription = "Felling 6. This guide can work at the lumber mill.",
         DailyDialogue = "The wind is coming from deep in the forest today."
     }
 };
@@ -378,6 +406,6 @@ definition.Translations = new Dictionary<string, ModVillagerTranslation>
 | 报 `requires Spine 4.2 JSON` | 核对骨架导出版本，使用 4.2 导出或正确转换旧素材。 |
 | 报 `missing action` 或武器动作异常 | 看提示里的动作名，再核对 `Animations` 的左右两侧。检查朝向、大小写，以及 `pre_attack_split` 是否放在实际出手帧。 |
 | 角色轮廓发黑、发白或有光边 | 核对贴图的预乘 Alpha 导出设置、atlas 的 `pma` 标记和 `PremultipliedAlpha`。 |
-| 人物能装备，但看不到衣服或武器 | 检查新骨架中是否有相应皮肤，以及 `EquipmentSkins` 映射是否落在正确的插槽上。 |
+| 装了武器却看不到 | 先在随从状态确认手持武器，再查导出的骨架是否有 `WuQi` 插槽、设置姿势附件 `WuQi`，以及挥击动作是否移动该手骨。使用自绘皮肤时，核对 `EquipmentSkins` 映射和槽的附件名。 |
 
 报告问题时附上游戏版本、MOD 版本、清单、出现问题的动作名，以及从启动游戏到出现问题的操作步骤。先用第 3 节的原版模板版测试，如果模板版可雇佣，再逐一接回头像、骨架和动作，比较哪一步首次出错。

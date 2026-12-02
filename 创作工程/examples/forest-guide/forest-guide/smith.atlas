@@ -1,0 +1,18 @@
+smith.png
+size: 256, 128
+filter: Nearest, Nearest
+pma: false
+far-boot
+bounds: 2, 2, 16, 20
+near-boot
+bounds: 20, 2, 16, 20
+coat
+bounds: 38, 2, 41, 33
+coat-back
+bounds: 81, 2, 41, 33
+hood
+bounds: 124, 2, 50, 44
+hood-back
+bounds: 176, 2, 50, 44
+lamp
+bounds: 228, 2, 19, 23

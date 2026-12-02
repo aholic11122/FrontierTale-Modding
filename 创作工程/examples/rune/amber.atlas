@@ -1,0 +1,8 @@
+amber.png
+size: 64, 32
+filter: Nearest, Nearest
+pma: false
+rune
+bounds: 0, 0, 32, 32
+wing
+bounds: 32, 7, 10, 16

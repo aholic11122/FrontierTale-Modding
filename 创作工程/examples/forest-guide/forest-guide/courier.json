@@ -1,0 +1,663 @@
+{
+  "skeleton": {
+    "hash": "foglight-courier-v1",
+    "spine": "4.2.00",
+    "width": 54,
+    "height": 72
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "far-boot",
+      "parent": "root",
+      "x": -7,
+      "y": 18
+    },
+    {
+      "name": "near-boot",
+      "parent": "root",
+      "x": 6,
+      "y": 18
+    },
+    {
+      "name": "coat",
+      "parent": "root",
+      "x": -1,
+      "y": 14
+    },
+    {
+      "name": "hood",
+      "parent": "root",
+      "x": 0,
+      "y": 34
+    },
+    {
+      "name": "lamp",
+      "parent": "root",
+      "x": 9,
+      "y": 30
+    },
+    {"name":"grip","parent":"coat","x":-13,"y":12,"rotation":140,"scaleY":-1},
+    {"name":"jacket-mount","parent":"coat","y":12,"rotation":90,"scaleY":-1},
+    {"name":"hem-mount","parent":"coat","y":4,"rotation":180,"scaleY":-1},
+    {"name":"left-boot-mount","parent":"near-boot","x":-6,"rotation":180,"scaleY":-1},
+    {"name":"right-boot-mount","parent":"far-boot","x":7,"rotation":180,"scaleY":-1},
+    {"name":"left-glove-mount","parent":"lamp","rotation":-70,"scaleY":-1},
+    {"name":"right-glove-mount","parent":"grip","rotation":-111}
+  ],
+  "slots": [
+    {
+      "name": "far-boot",
+      "bone": "far-boot",
+      "attachment": "far-boot"
+    },
+    {
+      "name": "near-boot",
+      "bone": "near-boot",
+      "attachment": "near-boot"
+    },
+    {"name":"LegR","bone":"right-boot-mount","attachment":"Tui_F"},
+    {"name":"LegL","bone":"left-boot-mount","attachment":"Tui_F"},
+    {
+      "name": "coat",
+      "bone": "coat",
+      "attachment": "coat"
+    },
+    {"name":"QunKu_R","bone":"hem-mount","attachment":"QunKu_F"},
+    {"name":"YiFu","bone":"jacket-mount","attachment":"YiFu_F"},
+    {
+      "name": "hood",
+      "bone": "hood",
+      "attachment": "hood"
+    },
+    {
+      "name": "lamp",
+      "bone": "lamp",
+      "attachment": "lamp"
+    },
+    {"name":"WuQi","bone":"grip","attachment":"WuQi"},
+    {"name":"F_HandL","bone":"left-glove-mount","attachment":"Shou_L1"},
+    {"name":"F_HandR","bone":"right-glove-mount","attachment":"Shou_R1"}
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "far-boot": {
+          "far-boot": {
+            "x": 2.0,
+            "y": -8.0,
+            "width": 16,
+            "height": 20
+          }
+        },
+        "near-boot": {
+          "near-boot": {
+            "x": 2.0,
+            "y": -8.0,
+            "width": 16,
+            "height": 20
+          }
+        },
+        "coat": {
+          "coat": {
+            "x": 1.5,
+            "y": 8.5,
+            "width": 41,
+            "height": 33
+          },
+          "coat-back": {
+            "x": 1.5,
+            "y": 8.5,
+            "width": 41,
+            "height": 33
+          }
+        },
+        "hood": {
+          "hood": {
+            "x": -1.0,
+            "y": 15.0,
+            "width": 50,
+            "height": 44
+          },
+          "hood-back": {
+            "x": -1.0,
+            "y": 15.0,
+            "width": 50,
+            "height": 44
+          }
+        },
+        "lamp": {
+          "lamp": {
+            "x": 7.5,
+            "y": -11.5,
+            "width": 19,
+            "height": 23
+          }
+        }
+      }
+    }
+  ],
+  "events": {
+    "pre_attack_split": {}
+  },
+  "animations": {
+    "idle": {
+      "bones": {
+        "root": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.65,
+              "y": 1
+            },
+            {
+              "time": 1.3,
+              "y": 0
+            }
+          ]
+        },
+        "lamp": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -4
+            },
+            {
+              "time": 0.65,
+              "value": 4
+            },
+            {
+              "time": 1.3,
+              "value": -4
+            }
+          ]
+        }
+      }
+    },
+    "idle-back": {
+      "bones": {
+        "grip":{"rotate":[{"value":-12}]},
+        "root": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.65,
+              "y": 1
+            },
+            {
+              "time": 1.3,
+              "y": 0
+            }
+          ]
+        },
+        "lamp": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -4
+            },
+            {
+              "time": 0.65,
+              "value": 4
+            },
+            {
+              "time": 1.3,
+              "value": -4
+            }
+          ]
+        }
+      },
+      "slots": {
+        "YiFu":{"attachment":[{"name":"YiFu_B"}]},
+        "QunKu_R":{"attachment":[{"name":"QunKu_B"}]},
+        "LegL":{"attachment":[{"name":"Tui_B"}]},
+        "LegR":{"attachment":[{"name":"Tui_B"}]},
+        "hood": {
+          "attachment": [
+            {
+              "time": 0,
+              "name": "hood-back"
+            }
+          ]
+        },
+        "coat": {
+          "attachment": [
+            {
+              "time": 0,
+              "name": "coat-back"
+            }
+          ]
+        }
+      }
+    },
+    "move": {
+      "bones": {
+        "grip":{"rotate":[{"value":-7},{"time":0.3,"value":8},{"time":0.6,"value":-7}]},
+        "root": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.15,
+              "y": 2
+            },
+            {
+              "time": 0.3,
+              "y": 0
+            },
+            {
+              "time": 0.45,
+              "y": 2
+            },
+            {
+              "time": 0.6,
+              "y": 0
+            }
+          ]
+        },
+        "far-boot": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -21
+            },
+            {
+              "time": 0.3,
+              "value": 21
+            },
+            {
+              "time": 0.6,
+              "value": -21
+            }
+          ]
+        },
+        "near-boot": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 21
+            },
+            {
+              "time": 0.3,
+              "value": -21
+            },
+            {
+              "time": 0.6,
+              "value": 21
+            }
+          ]
+        },
+        "lamp": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -12
+            },
+            {
+              "time": 0.3,
+              "value": 12
+            },
+            {
+              "time": 0.6,
+              "value": -12
+            }
+          ]
+        }
+      }
+    },
+    "move-back": {
+      "bones": {
+        "grip":{"rotate":[{"value":-14},{"time":0.3,"value":3},{"time":0.6,"value":-14}]},
+        "root": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.15,
+              "y": 2
+            },
+            {
+              "time": 0.3,
+              "y": 0
+            },
+            {
+              "time": 0.45,
+              "y": 2
+            },
+            {
+              "time": 0.6,
+              "y": 0
+            }
+          ]
+        },
+        "far-boot": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -21
+            },
+            {
+              "time": 0.3,
+              "value": 21
+            },
+            {
+              "time": 0.6,
+              "value": -21
+            }
+          ]
+        },
+        "near-boot": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 21
+            },
+            {
+              "time": 0.3,
+              "value": -21
+            },
+            {
+              "time": 0.6,
+              "value": 21
+            }
+          ]
+        },
+        "lamp": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -12
+            },
+            {
+              "time": 0.3,
+              "value": 12
+            },
+            {
+              "time": 0.6,
+              "value": -12
+            }
+          ]
+        }
+      },
+      "slots": {
+        "YiFu":{"attachment":[{"name":"YiFu_B"}]},
+        "QunKu_R":{"attachment":[{"name":"QunKu_B"}]},
+        "LegL":{"attachment":[{"name":"Tui_B"}]},
+        "LegR":{"attachment":[{"name":"Tui_B"}]},
+        "hood": {
+          "attachment": [
+            {
+              "time": 0,
+              "name": "hood-back"
+            }
+          ]
+        },
+        "coat": {
+          "attachment": [
+            {
+              "time": 0,
+              "name": "coat-back"
+            }
+          ]
+        }
+      }
+    },
+    "work": {
+      "bones": {
+        "grip":{"rotate":[{"value":-5},{"time":0.20,"value":33},{"time":0.38,"value":-48},{"time":0.62,"value":-5}]},
+        "root": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.22,
+              "value": -4.32
+            },
+            {
+              "time": 0.45,
+              "value": 0
+            }
+          ]
+        },
+        "lamp": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 5
+            },
+            {
+              "time": 0.12,
+              "value": 24
+            },
+            {
+              "time": 0.23,
+              "value": -27
+            },
+            {
+              "time": 0.45,
+              "value": 5
+            }
+          ]
+        },
+        "hood": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.22,
+              "value": -4.32
+            },
+            {
+              "time": 0.45,
+              "value": 0
+            }
+          ]
+        }
+      }
+    },
+    "attack": {
+      "bones": {
+        "grip":{"rotate":[{"value":0},{"time":0.12,"value":45},{"time":0.22,"value":-64},{"time":0.45,"value":0}]},
+        "root": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.22,
+              "value": -9.6
+            },
+            {
+              "time": 0.45,
+              "value": 0
+            }
+          ]
+        },
+        "lamp": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 5
+            },
+            {
+              "time": 0.12,
+              "value": 24
+            },
+            {
+              "time": 0.23,
+              "value": -60
+            },
+            {
+              "time": 0.45,
+              "value": 5
+            }
+          ]
+        },
+        "hood": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.22,
+              "value": -9.6
+            },
+            {
+              "time": 0.45,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "time": 0.22,
+          "name": "pre_attack_split"
+        }
+      ]
+    },
+    "hurt": {
+      "bones": {
+        "root": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.22,
+              "value": 2.88
+            },
+            {
+              "time": 0.45,
+              "value": 0
+            }
+          ]
+        },
+        "lamp": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 5
+            },
+            {
+              "time": 0.12,
+              "value": 24
+            },
+            {
+              "time": 0.23,
+              "value": 18
+            },
+            {
+              "time": 0.45,
+              "value": 5
+            }
+          ]
+        },
+        "hood": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.22,
+              "value": 2.88
+            },
+            {
+              "time": 0.45,
+              "value": 0
+            }
+          ]
+        }
+      }
+    },
+    "sleep": {
+      "bones": {
+        "root": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.45,
+              "value": 82
+            },
+            {
+              "time": 0.9,
+              "value": 82
+            }
+          ],
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.45,
+              "y": 14
+            },
+            {
+              "time": 0.9,
+              "y": 14
+            }
+          ]
+        }
+      }
+    },
+    "die": {
+      "bones": {
+        "root": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.45,
+              "value": -86
+            },
+            {
+              "time": 0.9,
+              "value": -86
+            }
+          ],
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.45,
+              "y": 14
+            },
+            {
+              "time": 0.9,
+              "y": 14
+            }
+          ]
+        }
+      }
+    }
+  }
+}

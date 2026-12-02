@@ -1,19 +1,50 @@
 {
   "skeleton": {
-    "hash": "rune-public-v1",
+    "hash": "sigil-articulated-v2",
     "spine": "4.2.00",
-    "width": 32,
-    "height": 32
+    "x": -23,
+    "y": 0,
+    "width": 46,
+    "height": 34
   },
   "bones": [
     {
       "name": "root"
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "y": 17
+    },
+    {
+      "name": "left",
+      "parent": "body",
+      "x": -14,
+      "y": 1,
+      "rotation": -24
+    },
+    {
+      "name": "right",
+      "parent": "body",
+      "x": 14,
+      "y": 1,
+      "rotation": 24
     }
   ],
   "slots": [
     {
-      "name": "rune",
-      "bone": "root",
+      "name": "left",
+      "bone": "left",
+      "attachment": "wing"
+    },
+    {
+      "name": "right",
+      "bone": "right",
+      "attachment": "wing"
+    },
+    {
+      "name": "body",
+      "bone": "body",
       "attachment": "rune"
     }
   ],
@@ -21,11 +52,26 @@
     {
       "name": "default",
       "attachments": {
-        "rune": {
+        "left": {
+          "wing": {
+            "type": "region",
+            "path": "wing",
+            "width": 10,
+            "height": 16
+          }
+        },
+        "right": {
+          "wing": {
+            "type": "region",
+            "path": "wing",
+            "width": 10,
+            "height": 16
+          }
+        },
+        "body": {
           "rune": {
             "type": "region",
             "path": "rune",
-            "y": 16,
             "width": 32,
             "height": 32
           }
@@ -36,22 +82,166 @@
   "animations": {
     "idle": {
       "bones": {
-        "root": {
+        "body": {
           "translate": [
-            {
-              "x": 0,
-              "y": 0
-            },
-            {
-              "time": 0.5,
-              "x": 0,
-              "y": 1.5
-            },
-            {
-              "time": 1,
-              "x": 0,
-              "y": 0
-            }
+            {"x": 0, "y": 0},
+            {"time": 0.6, "x": 0, "y": 2.4},
+            {"time": 1.2, "x": 0, "y": 0}
+          ]
+        },
+        "left": {
+          "rotate": [
+            {"value": 0},
+            {"time": 0.6, "value": -17},
+            {"time": 1.2, "value": 0}
+          ]
+        },
+        "right": {
+          "rotate": [
+            {"value": 0},
+            {"time": 0.6, "value": 17},
+            {"time": 1.2, "value": 0}
+          ]
+        }
+      }
+    },
+    "glide": {
+      "bones": {
+        "body": {
+          "translate": [
+            {"x": -1, "y": 1},
+            {"time": 0.24, "x": 1, "y": 4},
+            {"time": 0.48, "x": -1, "y": 1}
+          ],
+          "rotate": [
+            {"value": -6},
+            {"time": 0.24, "value": 6},
+            {"time": 0.48, "value": -6}
+          ]
+        },
+        "left": {
+          "rotate": [
+            {"value": 34},
+            {"time": 0.24, "value": -52},
+            {"time": 0.48, "value": 34}
+          ]
+        },
+        "right": {
+          "rotate": [
+            {"value": -34},
+            {"time": 0.24, "value": 52},
+            {"time": 0.48, "value": -34}
+          ]
+        }
+      }
+    },
+    "pulse": {
+      "bones": {
+        "body": {
+          "scale": [
+            {"x": 1, "y": 1},
+            {"time": 0.26, "x": 0.78, "y": 1.15},
+            {"time": 0.36, "x": 1.24, "y": 0.87},
+            {"time": 0.68, "x": 1, "y": 1}
+          ]
+        },
+        "left": {
+          "translate": [
+            {"x": 0, "y": 0},
+            {"time": 0.26, "x": 5, "y": 2},
+            {"time": 0.36, "x": -10, "y": -1},
+            {"time": 0.68, "x": 0, "y": 0}
+          ],
+          "rotate": [
+            {"value": 0},
+            {"time": 0.26, "value": 42},
+            {"time": 0.36, "value": -62},
+            {"time": 0.68, "value": 0}
+          ]
+        },
+        "right": {
+          "translate": [
+            {"x": 0, "y": 0},
+            {"time": 0.26, "x": -5, "y": 2},
+            {"time": 0.36, "x": 10, "y": -1},
+            {"time": 0.68, "x": 0, "y": 0}
+          ],
+          "rotate": [
+            {"value": 0},
+            {"time": 0.26, "value": -42},
+            {"time": 0.36, "value": 62},
+            {"time": 0.68, "value": 0}
+          ]
+        }
+      },
+      "slots": {
+        "body": {
+          "rgba": [
+            {"color": "ffffffff"},
+            {"time": 0.26, "color": "ffbd80ff"},
+            {"time": 0.36, "color": "ffffffff"},
+            {"time": 0.68, "color": "ffffffff"}
+          ]
+        }
+      }
+    },
+    "extinguish": {
+      "bones": {
+        "body": {
+          "translate": [
+            {"x": 0, "y": 0},
+            {"time": 0.15, "x": 0, "y": 3},
+            {"time": 0.56, "x": 0, "y": -9}
+          ],
+          "scale": [
+            {"x": 1, "y": 1},
+            {"time": 0.15, "x": 1.1, "y": 1},
+            {"time": 0.56, "x": 0.52, "y": 0.4}
+          ]
+        },
+        "left": {
+          "translate": [
+            {"x": 0, "y": 0},
+            {"time": 0.2, "x": -5, "y": 2},
+            {"time": 0.56, "x": -9, "y": -7}
+          ],
+          "rotate": [
+            {"value": 0},
+            {"time": 0.56, "value": -95}
+          ]
+        },
+        "right": {
+          "translate": [
+            {"x": 0, "y": 0},
+            {"time": 0.2, "x": 5, "y": 2},
+            {"time": 0.56, "x": 9, "y": -7}
+          ],
+          "rotate": [
+            {"value": 0},
+            {"time": 0.56, "value": 95}
+          ]
+        }
+      },
+      "slots": {
+        "left": {
+          "rgba": [
+            {"color": "ffffffff"},
+            {"time": 0.18, "color": "ffccaaff"},
+            {"time": 0.56, "color": "88776500"}
+          ]
+        },
+        "right": {
+          "rgba": [
+            {"color": "ffffffff"},
+            {"time": 0.18, "color": "ffccaaff"},
+            {"time": 0.56, "color": "88776500"}
+          ]
+        },
+        "body": {
+          "rgba": [
+            {"color": "ffffffff"},
+            {"time": 0.18, "color": "ffccaaff"},
+            {"time": 0.56, "color": "88776500"}
           ]
         }
       }

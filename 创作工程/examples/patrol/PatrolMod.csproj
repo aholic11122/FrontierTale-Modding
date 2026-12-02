@@ -15,7 +15,7 @@
     <Reference Include="FrontierTale.ModSDK"><HintPath>../../lib/FrontierTale.ModSDK.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManaged)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <None Update="manifest.json" CopyToOutputDirectory="PreserveNewest" />
-    <RuneResource Include="../rune/manifest.json;../rune/rune.json;../rune/rune.atlas;../rune/rune.png" />
+    <RuneResource Include="../rune/manifest.json;../rune/rune.json;../rune/rune.atlas;../rune/rune.png;../rune/amber.atlas;../rune/amber.png" />
   </ItemGroup>
   <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(UnityManaged)/UnityEngine.CoreModule.dll') or !Exists('$(NetStandardAssembly)')" Text="请用 -p:GameDir 指定包含 FrontierTale_Data/Managed 的 Windows Mono 游戏目录。" />
