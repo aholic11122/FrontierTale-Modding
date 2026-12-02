@@ -84,7 +84,26 @@
     "title",
     "objects"
   ],
+  "if": { "properties": { "kind": { "const": "map" } } },
+  "then": {
+    "properties": {
+      "objects": { "items": { "properties": { "role": { "$ref": "#/$defs/mapRole" } } } }
+    }
+  },
+  "else": {
+    "properties": {
+      "objects": { "items": { "properties": { "role": { "$ref": "#/$defs/assetRole" } } } }
+    }
+  },
   "$defs": {
+    "mapRole": {
+      "description": "地图中直接摆放商人或刷怪点使用 prop，引用素材包中已配置的素材使用 placement。",
+      "enum": ["placement", "spawn", "exit", "region", "prop", "monster"]
+    },
+    "assetRole": {
+      "description": "素材包使用 merchant 定义可复用商人，使用 encounter 定义可复用刷怪点。",
+      "enum": ["encounter", "merchant", "shape", "tile", "prop", "monster"]
+    },
     "object": {
       "type": "object",
       "additionalProperties": false,
@@ -99,18 +118,7 @@
           "maxLength": 200
         },
         "role": {
-          "enum": [
-            "prop",
-            "tile",
-            "shape",
-            "monster",
-            "merchant",
-            "encounter",
-            "placement",
-            "exit",
-            "region",
-            "spawn"
-          ]
+          "type": "string"
         },
         "x": {
           "type": "number",

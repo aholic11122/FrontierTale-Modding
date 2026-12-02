@@ -18,7 +18,7 @@ dotnet build PatrolMod.csproj -c Release "-p:GameDir=你的游戏安装目录"
 
 | 复制哪个文件夹 | 进游戏后能看到什么 |
 | --- | --- |
-| `patrol` | 巡逻小怪沿用游戏外观，使用自定义巡逻行为。也可配合[巡逻训练场](examples/patrol-map/project.json)直接摆怪和测试刷怪池。 |
+| `patrol` | 巡逻小怪沿用游戏外观，使用自定义巡逻行为。启用并重启后，可在自己的地图编辑器里直接摆怪或把它加入刷怪池。 |
 | `rune` | 林间符文使用随包的原创 Spine 图像、攻击技能和减速效果。 |
 
 在主菜单「模组 → 本地模组」复制路径，将想体验的文件夹整体放进去。回游戏启用相应作品，重启游戏，再到「创作」选择模组怪物。两包可同时启用。编译和试玩需使用支持怪物注册接口、与作者套件匹配的游戏版本。
@@ -349,7 +349,7 @@ public sealed class PandaSlowEffect : ModBuffEffect
 
 1. 在本地模组里启用代码包，重新启动游戏。打开「创作 → 新建素材包 → ＋怪物 → 挑选已安装的模组怪物」，列表显示本次启动成功注册的怪物和来源。选择后能改条目名称并试玩。
 2. 地图作者可以直接在「怪物」「模组」或全局搜索选择注册怪物，点击地面摆一只。需要持续出现时，摆放刷怪点，打开「自选怪物 → 添加怪物」，选择同一只并配置权重和存活上限。
-3. 从[巡逻训练场工程](examples/patrol-map/project.json)查看两种摆法。示例模组的清单 ID 为 `example.patrol`，注册短 ID 为 `quiet-patrol`，组合引用为 `example.patrol:quiet-patrol`。同名怪物按这个组合定位。游戏导出数据包时把用到的组合 ID 写进清单的 `requiredMonsters`，便于核对依赖。
+3. 手写工程时，用清单 ID 和怪物的注册短 ID 唯一定位一只怪。比如巡逻小怪的组合 ID 是 `example.patrol:quiet-patrol`。要在地图上摆一只，在该对象写 `"role":"monster","monster":{"sdk":"example.patrol:quiet-patrol","model":1}`。要让它反复出现，在[地图刷怪点](地图%20MOD%20制作手册.md#在地图上摆一个商人和一个刷怪点)的 `spawnSettings.choices` 填 `[{"monster":{"sdk":"example.patrol:quiet-patrol","model":1},"weight":1}]`。`model:1` 对应该示例在代码中选择的原型。游戏导出数据包时会将组合 ID 写进清单的 `requiredMonsters`。
 4. 代码模组、复用它的素材包和地图分别投稿。在地图和素材包的作品说明里列出依赖的作品名称、工坊链接、兼容版本和模组编号。这样玩家遇到缺失提示时，可以点链接安装对应作品。
 
 ### 怪物依赖提示怎么处理

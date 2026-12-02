@@ -20,9 +20,9 @@
 
 ### 十种可制作的素材
 
-[完整可导入的补给包](examples/supplies/project.json) 包含下列十个条目。打开示例查找对应 ID 即可复制整段。
+在上面木桩的 `objects` 数组里继续添加素材。下表的条目名可以自己取；游戏通过 `role` 和该类型的设置识别素材。内置资源、怪物模型、物品和预设刷怪池的编号可在[公开素材索引](catalog-2.1.6.json)查询。
 
-| 玩家要做的素材 | 示例 ID | 工程字段和默认行为 |
+| 玩家要做的素材 | 可自取的条目 ID | 工程字段和默认行为 |
 | --- | --- | --- |
 | 普通物件 | `marker` | `role:"prop"`，默认长方体。用 `width/height/depth` 调整大小。游戏装饰可用 `art:{"kind":"template","source":"内置 GUID"}`，索引的 `decoration` 须为 true。 |
 | 吸附物件 | `bridge` | 同属 `prop`，`adsorption:true` 开启贴合，`walkable:true` 允许角色站在顶面。两者默认关闭。 |
@@ -32,8 +32,27 @@
 | 陷阱 | `thorns` | `role:"prop"`；`propSettings.prefab` 选可制作的陷阱，省略 `damage` 沿用原版。自制动作见下文。 |
 | 采集物 | `herb` | `role:"prop"`；从索引选择采草、砍树、采石或采矿的可制作模板。工具及掉落跟随模板；`gatherHealth` 可指定 1–100000 的耐久，`rewards` 可改掉落。 |
 | 怪物 | `rabbit` | `role:"monster"`；`monster.model` 用索引中怪物的数字 `model`，默认 25。生命及攻击倍率分别为 `health`、`attack`，范围 0.05–100，默认 1。 |
-| 刷怪点 | `warren` | `role:"encounter"`，`builtin` 用示例刷怪点 GUID。用 `spawnSettings.pool` 选内置池，或用 `choices` 自选。默认存活上限 10，初始 3 次，每 10 秒刷新 2 次，半径 5 米。 |
-| 商人 | `trader` | `role:"merchant"`，`builtin` 取商人原件。省略货架沿用原商店；指定 `shop` 换商店，或提供 `goods`。每项 `item` 为物品 ID，`price` 和 `stock` 默认 1。 |
+| 刷怪点 | `warren` | `role:"encounter"`，`builtin:"e772cae48f78a27409386ce142a50d23"`。用 `spawnSettings.pool` 选索引 `pools[].id`，或用 `spawnSettings.choices` 自选。默认存活上限 10，初始 3 次，每 10 秒刷新 2 次，半径 5 米。 |
+| 商人 | `trader` | `role:"merchant"`，可用商人原件 `builtin:"faea3944a8884ee44a6002dfa88a04ba"`。省略货架沿用原商店。指定 `shop`（索引 `shops[].id`）换商店，或提供 `goods` 自设商品。每项 `item` 为物品 ID，`price` 和 `stock` 默认 1。 |
+
+### 把商人和刷怪点留给多张地图复用
+
+例如，在开头的木桩素材包里，将下面两个对象追加到现有的 `objects` 数组。第一个是木材商，进入商店能买到 10 个木材，每个 2 金币。第二个是刷怪点，每次选怪时蛮角兔和蜜糖蜂的权重为 3 比 1，分别有 75% 和 25% 的机会被选中。
+
+```json
+[
+  {"id":"trader","name":"木材商","role":"merchant","builtin":"faea3944a8884ee44a6002dfa88a04ba","goods":[{"item":10000001,"stock":10,"price":2}]},
+  {"id":"warren","name":"林间刷怪点","role":"encounter","builtin":"e772cae48f78a27409386ce142a50d23","spawnSettings":{"choices":[{"model":1,"weight":3},{"model":2,"weight":1}],"maximum":2,"initial":1,"batch":1,"interval":15,"radius":1}}
+]
+```
+
+生成并启用这个包后，在地图的「素材库 → 模组」找到并摆放它们。手写地图时，用下面这一项摆放包里的木材商。把 `source.id` 改为 `warren` 就能引用同一包的刷怪点。每次摆放都要给地图里的对象一个独立 `id`。如果修改过木桩包的工程编号，把 `source.package` 换成自己的编号。
+
+```json
+{"id":"market-stall","name":"广场木材商","role":"placement","x":1.414214,"z":2.121320,"source":{"package":"d7a50000000040008000000000000001","revision":"current","id":"trader"}}
+```
+
+只给一张地图制作商人或刷怪点时，可在地图直接配置并摆放，两种原件都使用 `role:"prop"`。见[地图里的两种摆法](地图%20MOD%20制作手册.md#在地图上摆一个商人和一个刷怪点)。
 
 ### 图片、模型和动作
 
